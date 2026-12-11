@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>James King portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a Part 2 Architectural Assistant, with an axonometric line drawing of a small building in the hero, selected architecture projects, an about section with a career path, side projects and a contact band. Clean white drafting-paper look with black ink and a cobalt blue accent. Also known as a CV site, design portfolio or personal homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#111315);--ink:light-dark(#141414,#efece6);--mute:light-dark(#585652,#a8a49c);
+--paper:light-dark(#efece6,#1b1e22);--line:light-dark(#d6d2ca,#33373d);
+--acc:light-dark(#2541b2,#8a9dff);--accbg:light-dark(#2541b2,#1c2a78);--onacc:#ffffff;
+--top:light-dark(#ffffff,#2a2e34);--side:light-dark(#e4e0d8,#22262b);--dark:light-dark(#c9c4ba,#181b1f);
+--glass1:light-dark(#9fb2f0,#3a4fae);--glass2:light-dark(#dfe6ff,#6c80db);--shadow:light-dark(#00000018,#00000055);
+--leaf:light-dark(#7fa37a,#4e6e4a);--leaf2:light-dark(#5e8459,#36502f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-weight:750;line-height:1.05;margin:0;font-stretch:88%}
+h1{font-size:clamp(40px,6vw,64px);letter-spacing:-.02em}
+h2{font-size:clamp(32px,4.2vw,48px);letter-spacing:-.015em}
+h3{font-size:20px;line-height:1.2}
+p{margin:0}
+.band{padding-block:clamp(40px,6vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:19px;text-decoration:none;font-stretch:88%;display:flex;align-items:center;gap:10px}
+.logo i{width:22px;height:22px;border:2.5px solid var(--ink);display:inline-block;position:relative}
+.logo i::after{content:"";position:absolute;inset:3px 3px auto auto;width:8px;height:8px;background:var(--acc)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 12px;border-radius:6px;font-size:15px;color:var(--mute)}
+nav a:hover{color:var(--ink);background:var(--paper)}
+
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,64px);align-items:center}
+.role{font-size:19px;font-weight:600;margin:18px 0 20px;color:var(--acc)}
+.lede{font-size:18px;max-width:34em;color:var(--mute)}
+.lede b{color:var(--ink);font-weight:600}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:600;border:2px solid var(--ink)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.facts b{display:block;font-size:17px;color:var(--ink)}
+#axo{width:100%;height:auto}
+#axo text{font:600 12.5px Archivo,sans-serif;fill:var(--ink)}
+#axo .lab{stroke:var(--ink);stroke-width:1;fill:none}
+
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px 40px;flex-wrap:wrap;margin-bottom:36px}
+.head p{max-width:36em;color:var(--mute)}
+.note{font-size:13.5px;color:var(--mute);margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px}
+.card{display:flex;flex-direction:column;gap:12px}
+.thumb{aspect-ratio:4/3;background:var(--paper);border-radius:4px;overflow:hidden}
+.thumb svg{width:100%;height:100%}
+.thumb svg *{vector-effect:non-scaling-stroke}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--mute)}
+.card p{color:var(--mute);font-size:15.5px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span{font-size:13px;padding:3px 10px;border:1px solid var(--line);border-radius:999px}
+
+.about{background:var(--paper)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px)}
+.two .txt p+p{margin-top:16px}
+.two .txt p{max-width:34em}
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 28px;margin-top:36px}
+.skills b{display:block;font-size:17px;margin-bottom:4px}
+.skills div{border-top:2px solid var(--ink);padding-top:12px;font-size:15px;color:var(--mute)}
+.path{list-style:none;margin:0;padding:0;position:relative}
+.path::before{content:"";position:absolute;left:11px;top:10px;bottom:10px;width:2px;background:var(--line)}
+.path li{position:relative;padding:0 0 30px 44px}
+.path li::before{content:"";position:absolute;left:4px;top:5px;width:12px;height:12px;border:2px solid var(--ink);background:var(--paper)}
+.path li.now::before{background:var(--acc);border-color:var(--acc)}
+.path b{display:block;font-size:18px}
+.path span{color:var(--mute);font-size:15px}
+.path li.now b{color:var(--acc)}
+
+.side .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.tile{border:1px solid var(--line);border-radius:6px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.tile svg{height:72px;width:auto;margin-bottom:6px}
+.tile svg *{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tile svg .a{stroke:var(--acc)}
+.tile p{color:var(--mute);font-size:15px}
+.tile em{font-style:normal;font-size:13px;font-weight:600;color:var(--acc);margin-top:auto}
+
+.contact{background:var(--accbg);color:var(--onacc)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:40px;align-items:end}
+.contact h2{max-width:14em}
+.contact p{margin-top:16px;max-width:32em;opacity:.9}
+.links{display:grid;gap:12px}
+.links a,.links div{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;padding:0 18px;border:1.5px solid #ffffff80;border-radius:6px;text-decoration:none;font-weight:600}
+.links a:hover{background:#ffffff1f}
+.links span{font-weight:400;opacity:.85;overflow-wrap:anywhere;text-align:end}
+.contact .note{color:#fff;opacity:.8}
+footer{background:var(--accbg);color:var(--onacc);border-top:1px solid #ffffff33;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;opacity:.85}
+footer.band{padding-block:24px}
+
+@media(max-width:860px){.hero .wrap,.two,.contact .wrap{grid-template-columns:minmax(0,1fr)}.hero .art{order:-1}}
+@media(max-width:520px){.skills{grid-template-columns:minmax(0,1fr)}nav a{padding:10px 8px}}
+</style>
+</head>
+<body>
+
+<header class="band" style="padding-block:0">
+  <div class="wrap">
+    <a class="logo" href="#top"><i></i>James King</a>
+    <nav>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#side">Side projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>James King</h1>
+      <p class="role">Part 2 Architectural Assistant, UK</p>
+      <p class="lede">I trained through an architecture degree and masters, then spent time in a sales role learning how people weigh up decisions. Now I bring both together: <b>careful design, clear problem solving, and the commercial sense to help good ideas get built.</b></p>
+      <div class="btns">
+        <a class="btn solid" href="#work">See the work</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+      <div class="facts">
+        <div><b>Part 2</b>Architecture degree and masters</div>
+        <div><b>Commercial</b>Client-facing sales experience</div>
+        <div><b>Available</b>From January 2027</div>
+      </div>
+    </div>
+    <div class="art">
+      <svg id="axo" viewBox="0 0 640 480" role="img" aria-label="Axonometric drawing of a small pavilion with a studio block, glazed room and stair tower"></svg>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2>Selected work</h2>
+        <p class="note">Sample projects: swap in your own drawings, renders and photos.</p>
+      </div>
+      <p>Projects from academic study, competitions and practice, each told from brief to built idea.</p>
+    </div>
+    <div class="grid" id="projects"></div>
+  </div>
+</section>
+
+<section class="band about" id="about">
+  <div class="wrap two">
+    <div class="txt">
+      <h2>Design training, commercial instinct</h2>
+      <p style="margin-top:24px">Architecture taught me to hold a whole problem in view: the site, the people using it, the budget and the detail that makes it feel right. Time in sales taught me the other half, listening well, explaining ideas simply and earning trust.</p>
+      <p>I'm looking for a practice where I can grow toward registration, contribute from day one on drawings and client work, and keep building my own design projects on the side.</p>
+      <div class="skills" id="skills"></div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:28px">The path so far</h3>
+      <ol class="path" id="path"></ol>
+      <p class="note">Add your institutions and dates.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band side" id="side">
+  <div class="wrap">
+    <div class="head">
+      <h2>Side projects</h2>
+      <p>Design doesn't stop at buildings. These are the things I'm exploring and building alongside practice.</p>
+    </div>
+    <div class="grid" id="tiles"></div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Open to architectural assistant and creative design roles</h2>
+      <p>Based in the UK and happy to talk about practice roles, collaborations or side projects. Portfolio PDF and CV available on request.</p>
+    </div>
+    <div>
+      <div class="links">
+        <a href="mailto:hello@jamesking.example">Email <span>hello@jamesking.example</span></a>
+        <a href="https://www.linkedin.com/">LinkedIn <span>linkedin.com/in/…</span></a>
+        <a href="https://www.instagram.com/">Instagram <span>@jamesking.design</span></a>
+      </div>
+      <p class="note">Sample contact details: replace with your own.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <span>© 2027 James King</span>
+    <span>Part 2 Architectural Assistant. Not an ARB-registered architect.</span>
+  </div>
+</footer>
+
+<script>
+{
+const projects=[
+  {t:"Riverside Community Workshop",k:"Masters thesis",y:"Sample",d:"A timber-framed making space that reconnects a post-industrial riverbank with its neighbourhood.",tags:["Community","Timber","Adaptive reuse"],svg:"section"},
+  {t:"Courtyard Housing",k:"Masters studio",y:"Sample",d:"Twelve low-rise homes arranged around shared courtyards, testing density without losing daylight or privacy.",tags:["Housing","Masterplan"],svg:"plan"},
+  {t:"Coastal Lookout",k:"Competition entry",y:"Sample",d:"A small concrete shelter framing views of the sea, built to weather and age with its landscape.",tags:["Landscape","Concrete"],svg:"elev"},
+  {t:"Market Hall Retrofit",k:"Degree project",y:"Sample",d:"Reworking a Victorian market hall for year-round use with new glazing, heating and flexible stalls.",tags:["Heritage","Retrofit"],svg:"site"}
+];
+const art={
+section:`<svg viewBox="0 0 400 300"><rect width="400" height="300" fill="none"/><path d="M30 240H370" stroke="var(--ink)" stroke-width="2"/><path d="M70 240V130L160 80L250 130V240" fill="var(--top)" stroke="var(--ink)" stroke-width="2"/><path d="M250 240V160H340V240" fill="var(--side)" stroke="var(--ink)" stroke-width="2"/><path d="M70 185H250M100 240V185M130 240V185M160 240V185M190 240V185M220 240V185" stroke="var(--ink)" stroke-width="1"/><path d="M160 80V240" stroke="var(--acc)" stroke-width="1.5" stroke-dasharray="5 4"/><rect x="265" y="180" width="25" height="40" fill="var(--glass2)" stroke="var(--ink)"/><rect x="300" y="180" width="25" height="40" fill="var(--glass2)" stroke="var(--ink)"/><path d="M30 240C80 255 300 255 370 240" fill="none" stroke="var(--acc)" stroke-width="2"/><circle cx="355" cy="200" r="22" fill="var(--leaf)"/><path d="M355 220V240" stroke="var(--ink)" stroke-width="2"/></svg>`,
+plan:`<svg viewBox="0 0 400 300"><g fill="var(--top)" stroke="var(--ink)" stroke-width="2"><rect x="50" y="40" width="300" height="220"/></g><g fill="var(--side)" stroke="var(--ink)"><rect x="50" y="40" width="300" height="60"/><rect x="50" y="200" width="300" height="60"/><rect x="50" y="100" width="70" height="100"/><rect x="280" y="100" width="70" height="100"/></g><rect x="120" y="100" width="160" height="100" fill="var(--leaf)" opacity=".55"/><g stroke="var(--ink)" stroke-width="1"><path d="M110 40V100M170 40V100M230 40V100M290 40V100M110 200V260M170 200V260M230 200V260M290 200V260"/></g><circle cx="165" cy="150" r="16" fill="var(--leaf2)"/><circle cx="235" cy="140" r="12" fill="var(--leaf2)"/><path d="M200 100V200M120 150H280" stroke="var(--acc)" stroke-width="1.5" stroke-dasharray="5 4"/></svg>`,
+elev:`<svg viewBox="0 0 400 300"><defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--glass2)"/><stop offset="1" stop-color="var(--glass1)"/></linearGradient></defs><rect y="190" width="400" height="110" fill="url(#sea)"/><path d="M0 200L120 160L190 170L240 140H400V300H0Z" fill="var(--side)" stroke="var(--ink)" stroke-width="2"/><path d="M200 152H330V110H200Z" fill="var(--dark)" stroke="var(--ink)" stroke-width="2"/><path d="M190 110H345V100H190Z" fill="var(--top)" stroke="var(--ink)" stroke-width="2"/><rect x="230" y="120" width="70" height="22" fill="var(--glass2)" stroke="var(--ink)"/><path d="M312 152V118" stroke="var(--ink)" stroke-width="1.5"/><circle cx="312" cy="114" r="4" fill="var(--ink)"/><circle cx="80" cy="70" r="26" fill="none" stroke="var(--acc)" stroke-width="2"/></svg>`,
+site:`<svg viewBox="0 0 400 300"><g fill="none" stroke="var(--line)" stroke-width="1.5"><path d="M0 60C100 40 200 90 400 50"/><path d="M0 250C120 270 260 220 400 260"/></g><path d="M0 150H400M200 0V300" stroke="var(--side)" stroke-width="26"/><rect x="110" y="80" width="180" height="140" fill="var(--top)" stroke="var(--ink)" stroke-width="2"/><path d="M110 80L200 40L290 80" fill="var(--side)" stroke="var(--ink)" stroke-width="2"/><g stroke="var(--ink)" stroke-width="1" fill="none"><path d="M140 110H260V190H140Z"/><path d="M170 110V190M200 110V190M230 110V190"/></g><path d="M140 110H260V190H140Z" fill="var(--acc)" opacity=".18"/><g fill="var(--leaf)"><circle cx="60" cy="100" r="14"/><circle cx="335" cy="200" r="16"/><circle cx="340" cy="95" r="11"/><circle cx="65" cy="215" r="12"/></g></svg>`
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('projects').innerHTML=projects.map(p=>`<article class="card"><div class="thumb">${art[p.svg]}</div><div class="meta"><span>${esc(p.k)}</span><span>${esc(p.y)}</span></div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></article>`).join('');
+
+const skills=[
+  ["Design development","From concept sketch to technical drawings and detail."],
+  ["Problem solving","Untangling briefs, constraints and budgets into clear options."],
+  ["Client communication","Presenting ideas simply and listening for what really matters."],
+  ["Visualisation","Drawings, models and renders that make a scheme easy to read."]
+];
+document.getElementById('skills').innerHTML=skills.map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join('');
+
+const path=[
+  ["Architecture degree","Part 1. Design studio, history and technology."],
+  ["Masters in architecture","Part 2. Thesis and advanced design studio."],
+  ["Sales role","Client-facing, target-driven, commercially minded."],
+  ["Now","Rebuilding my portfolio and seeking a Part 2 architectural assistant role.","now"]
+];
+document.getElementById('path').innerHTML=path.map(([a,b,c])=>`<li class="${c||''}"><b>${a}</b><span>${b}</span></li>`).join('');
+
+const tiles=[
+  ["Fitness","Training, routines and how space shapes the way we move.",`<svg viewBox="0 0 120 72"><path d="M10 36H110"/><rect x="18" y="18" width="10" height="36" rx="2"/><rect x="30" y="24" width="8" height="24" rx="2"/><rect x="92" y="18" width="10" height="36" rx="2"/><rect x="82" y="24" width="8" height="24" rx="2"/><path class="a" d="M50 36H70"/></svg>`],
+  ["Cars","Form, proportion and engineering in automotive design.",`<svg viewBox="0 0 140 72"><path d="M8 50V42L20 38L42 22H86L106 36L128 40V50H116"/><path d="M28 50H92"/><circle cx="104" cy="52" r="9"/><circle cx="38" cy="52" r="9"/><path class="a" d="M48 26L44 38H70V24"/><path class="a" d="M76 24V38H98L84 26"/></svg>`],
+  ["Jewellery","Small-scale objects with an architect-trained eye for detail.",`<svg viewBox="0 0 100 72"><circle cx="50" cy="44" r="22"/><circle cx="50" cy="44" r="16"/><path class="a" d="M40 22L50 8L60 22L50 28Z"/><path class="a" d="M40 22H60"/></svg>`],
+  ["Fashion","Tailoring, materials and structure, worn rather than built.",`<svg viewBox="0 0 110 72"><path d="M55 8V14"/><path d="M55 14L14 40H96Z"/><path d="M14 40C10 44 12 46 16 46H94C98 46 100 44 96 40"/><path class="a" d="M38 54H72V66H38Z"/></svg>`]
+];
+document.getElementById('tiles').innerHTML=tiles.map(([a,b,s])=>`<div class="tile">${s}<h3>${a}</h3><p>${b}</p><em>Idea stage</em></div>`).join('');
+
+/* axonometric hero drawing */
+const svg=document.getElementById('axo');
+const S=24,OX=300,OY=150;
+const P=(x,y,z)=>[(OX+(x-y)*0.866*S).toFixed(1),(OY+(x+y)*0.5*S-z*S).toFixed(1)].join(',');
+const poly=(pts,f,extra='')=>`<polygon points="${pts.map(p=>P(...p)).join(' ')}" fill="${f}" stroke="var(--ink)" stroke-width="1.2" stroke-linejoin="round" ${extra}/>`;
+const box=(x,y,z,w,d,h,c={})=>
+  poly([[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]],c.t||'var(--top)')+
+  poly([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]],c.r||'var(--side)')+
+  poly([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]],c.l||'var(--dark)');
+const shadow=(x,y,z,w,d,h)=>poly([[x,y,z],[x+w,y,z],[x+w,y+d+h*0.3,z],[x,y+d+h*0.3,z]],'var(--shadow)','stroke="none"');
+const strip=(face,x,y,z,len,h,f)=>face==='r'
+  ?poly([[x,y,z],[x,y+len,z],[x,y+len,z+h],[x,y,z+h]],f)
+  :poly([[x,y,z],[x+len,y,z],[x+len,y,z+h],[x,y,z+h]],f);
+const tree=(x,y,r)=>{const [cx,cy]=P(x,y,0.3).split(',').map(Number);return `<ellipse cx="${cx-r*0.6}" cy="${cy+2}" rx="${r*0.9}" ry="${r*0.35}" fill="var(--shadow)"/><path d="M${cx} ${cy}V${cy-r*1.4}" stroke="var(--ink)" stroke-width="2"/><circle cx="${cx}" cy="${cy-r*1.7}" r="${r}" fill="var(--leaf)" stroke="var(--ink)" stroke-width="1.2"/><path d="M${cx-r*0.2} ${cy-r*0.75}A${r} ${r} 0 0 0 ${cx+r} ${cy-r*1.7}" fill="var(--leaf2)" opacity=".7"/>`};
+const person=(x,y)=>{const [cx,cy]=P(x,y,0.3).split(',').map(Number);return `<circle cx="${cx}" cy="${cy-22}" r="3.2" fill="var(--ink)"/><path d="M${cx} ${cy-18}V${cy-7}M${cx} ${cy-7}L${cx-3} ${cy}M${cx} ${cy-7}L${cx+3} ${cy}M${cx-4} ${cy-14}L${cx+4} ${cy-14}" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round"/>`};
+const label=(pt,dx,dy,txt,anchor='start')=>{const [x,y]=P(...pt).split(',').map(Number);const tx=x+dx,ty=y+dy;return `<circle cx="${x}" cy="${y}" r="2.5" fill="var(--acc)"/><path class="lab" d="M${x} ${y}L${tx} ${ty}H${tx+(anchor==='end'?-8:8)}"/><text x="${tx+(anchor==='end'?-12:12)}" y="${ty+4}" text-anchor="${anchor}">${txt}</text>`};
+
+let g='';
+g+=`<defs><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--glass2)"/><stop offset="1" stop-color="var(--glass1)"/></linearGradient></defs>`;
+g+=box(-1,-1,0,13,12,0.3,{t:'var(--paper)',r:'var(--side)',l:'var(--dark)'});
+g+=shadow(1,1,0.3,6,5,4.2)+shadow(7,1.5,0.3,4.5,4,2.6)+shadow(1,6.5,0.3,2.2,2.2,6.5);
+g+=box(1,1,0.3,6,5,4.2);
+for(let i=0;i<3;i++)g+=strip('l',1.6+i*1.9,6,1.2,1.2,2.4,'var(--glass1)');
+g+=strip('r',7,1.6,2.8,3.6,0.5,'var(--glass1)');
+g+=box(7,1.5,0.3,4.5,4,2.4,{r:'url(#gl)',l:'url(#gl)',t:'var(--top)'});
+for(let i=1;i<4;i++)g+=`<path d="M${P(7+i*1.125,5.5,0.3)}L${P(7+i*1.125,5.5,2.7)}" stroke="var(--ink)" stroke-width="1"/>`;
+for(let i=1;i<3;i++)g+=`<path d="M${P(11.5,1.5+i*1.33,0.3)}L${P(11.5,1.5+i*1.33,2.7)}" stroke="var(--ink)" stroke-width="1"/>`;
+g+=box(6.6,1.1,2.7,5.5,4.9,0.25,{t:'var(--top)'});
+g+=box(1,6.5,0.3,2.2,2.2,6.5);
+g+=strip('l',1.7,8.7,1,0.8,4.6,'var(--glass1)');
+g+=box(8.2,7.2,0.3,3,2.2,0.12,{t:'var(--glass2)'});
+g+=tree(11.6,10.4,14)+tree(4.2,10.3,12)+tree(0,10.4,10);
+g+=person(7.2,7.3)+person(8,6.6);
+g+=`<path d="M${P(-1,11.6,0)}L${P(12,11.6,0)}" stroke="var(--acc)" stroke-width="1.2"/><path d="M${P(-1,11.3,0)}L${P(-1,11.9,0)}M${P(12,11.3,0)}L${P(12,11.9,0)}" stroke="var(--acc)" stroke-width="1.2"/>`;
+{const [x,y]=P(5.5,11.6,0).split(',').map(Number);g+=`<text x="${x+6}" y="${y+18}" style="fill:var(--acc)">13.0 m</text>`}
+g+=label([4,1,4.5],-60,-40,'Studio','end');
+g+=label([11,3,2.95],50,-30,'Glazed room');
+g+=label([2.1,7.6,6.8],-70,-20,'Stair tower','end');
+g+=label([9.7,8.3,0.42],60,30,'Reflecting pool');
+{const nx=580,ny=40;g+=`<g transform="translate(${nx} ${ny})"><circle r="16" fill="none" stroke="var(--ink)" stroke-width="1.2"/><path d="M0 -12L5 6L0 2L-5 6Z" fill="var(--ink)"/><text y="34" text-anchor="middle">N</text></g>`}
+svg.innerHTML=g;
+}
+</script>
+</body>
+</html>
