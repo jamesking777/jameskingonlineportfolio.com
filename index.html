@@ -1,188 +1,32 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
+<title>James King | Part 2 Architectural Assistant</title>
+<meta name="description" content="Portfolio of James King, Part 2 Architectural Assistant working across architecture, furniture, product and jewellery design.">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>James King portfolio</title>
-<meta name="claude:search" content="A dark personal portfolio website for a designer working across architecture, furniture, product design and jewellery. Four tall tiles sit in a row; the one you hover widens, its image turns from greyscale to colour and a blue line and link appear. Below are project lists for each discipline, an about section and contact details. Also known as a design portfolio, CV site or personal homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--bg:#121212;--ink:#efece6;--white:#fff;--mute:#a8a49c;--line:#2e2e2e;--card:#1e1e1e;--acc:#8a9dff;--acc2:#c9cfff;--ease:cubic-bezier(.2,.8,.2,1)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
-a{color:var(--ink)}a:hover{color:var(--white)}
-a:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}
-h1,h2,h3{margin:0;font-weight:750;font-stretch:88%;line-height:1.05;color:var(--white)}
-h1{font-size:clamp(44px,6vw,72px);line-height:1;letter-spacing:-.02em}
-h2{font-size:clamp(32px,4vw,46px);letter-spacing:-.015em}
-h3{font-size:20px;line-height:1.2}
-p{margin:0}
-.wrap{max-width:1240px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
-section{padding-block:clamp(48px,6vw,88px);border-top:1px solid var(--line)}
-
-header{position:sticky;top:0;z-index:5;background:#121212eb;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header .wrap{min-height:64px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
-.logo{font-weight:800;font-size:19px;text-decoration:none;font-stretch:88%;display:flex;align-items:center;gap:10px}
-.logo i{width:18px;height:18px;border:2.5px solid var(--ink);display:inline-block}
-nav{display:flex;flex-wrap:wrap;gap:4px;font-size:15px}
-nav a{padding:12px;text-decoration:none;color:var(--mute)}
-
-.intro{padding:56px 0 40px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 48px}
-.role{margin-top:14px;font-size:17px;font-weight:600;color:var(--acc)}
-.intro>p{max-width:30em;font-size:18px;line-height:1.5;color:var(--mute)}
-.intro b{color:var(--white)}
-
-.tiles{display:flex;gap:14px;height:580px;margin-bottom:72px}
-.tile{position:relative;display:block;flex:1 1 0;border-radius:6px;overflow:hidden;text-decoration:none;color:var(--white);background:var(--card);transition:flex-grow .6s var(--ease)}
-.pic{position:absolute;inset:0;filter:grayscale(1) brightness(.75);transition:transform .9s var(--ease),filter .6s}
-.pic svg{width:100%;height:100%;display:block}
-.cap{position:absolute;left:0;right:0;bottom:0;padding:22px;background:#121212d9;display:flex;flex-direction:column;gap:8px}
-.bar{display:block;height:3px;width:48px;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
-.num{font-size:13px;color:var(--mute)}
-.name{font-size:28px;font-weight:750;font-stretch:88%;line-height:1.05}
-.more{font-size:14px;color:var(--acc2);white-space:nowrap;opacity:0;transform:translateY(12px);transition:opacity .4s,transform .5s var(--ease)}
-.tiles:hover .tile{flex-grow:.8}
-.tiles .tile:hover,.tiles .tile:focus-visible{flex-grow:2}
-.tile:hover .pic,.tile:focus-visible .pic{transform:scale(1.08);filter:none}
-.tile:hover .more,.tile:focus-visible .more{opacity:1;transform:none}
-.tile:hover .bar,.tile:focus-visible .bar{transform:scaleX(1)}
-@media(hover:none){.pic{filter:none}.more{opacity:1;transform:none}.bar{transform:scaleX(1)}}
-
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px;margin-bottom:32px}
-.head p{max-width:34em;color:var(--mute)}
-.note{font-size:13.5px;color:var(--mute)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:24px}
-.card{display:flex;flex-direction:column;gap:10px}
-.thumb{aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:var(--card)}
-.thumb svg{width:100%;height:100%;display:block}
-.meta{font-size:14px;color:var(--mute)}
-.card p{color:var(--mute);font-size:15.5px}
-
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px)}
-.two .txt p{margin-top:18px;max-width:34em;color:var(--mute)}
-.two .txt p b{color:var(--white);font-weight:600}
-.path{list-style:none;margin:0;padding:0;position:relative}
-.path::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:var(--line)}
-.path li{position:relative;padding:0 0 26px 36px}
-.path li::before{content:"";position:absolute;left:0;top:6px;width:12px;height:12px;border:2px solid var(--ink);background:var(--bg)}
-.path li.now::before{background:var(--acc);border-color:var(--acc)}
-.path b{display:block;font-size:18px;color:var(--white)}
-.path li.now b{color:var(--acc)}
-.path span{color:var(--mute);font-size:15px}
-
-.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:28px}
-.links a{display:flex;flex-direction:column;gap:2px;min-height:52px;padding:14px 18px;border:1px solid var(--line);border-radius:6px;text-decoration:none;font-weight:600}
-.links a:hover{border-color:var(--acc)}
-.links span{font-weight:400;color:var(--mute);overflow-wrap:anywhere}
-footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:var(--mute)}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
-
-@media(max-width:760px){.tiles{flex-direction:column;height:auto}.tile{min-height:340px}.cap{padding:16px 22px}.two{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tile,.pic,.more,.bar{transition:none}}
-</style>
+<link rel="stylesheet" href="site.css">
 </head>
-<body>
-
-<header>
-  <div class="wrap">
-    <a class="logo" href="#top"><i></i>James King</a>
-    <nav>
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
-  </div>
-</header>
-
+<body data-page="home">
+<header id="hd"></header>
 <main id="top" class="wrap">
-  <div class="intro">
-    <div>
-      <h1>James King</h1>
-      <p class="role">Part 2 Architectural Assistant, UK</p>
-    </div>
-    <p>Designer working across <b>architecture, furniture, product and jewellery</b>. Hover a discipline to explore.</p>
-  </div>
-
-  <div id="work" class="tiles"></div>
+  <div class="intro"><div><h1 id="name">James King</h1><p class="role" id="role"></p></div><p id="lede"></p></div>
+  <div class="tiles" id="tiles"></div>
 </main>
-
-<div id="disciplines"></div>
-
-<section id="about">
-  <div class="wrap two">
-    <div class="txt">
-      <h2>Design training, commercial instinct</h2>
-      <p>I trained through an architecture degree and masters, then spent time in a sales role learning how people weigh up decisions. Now I bring both together: <b>careful design, clear problem solving, and the commercial sense to help good ideas get built.</b></p>
-      <p>I'm looking for a practice where I can grow toward registration and contribute from day one, while designing furniture, products and jewellery of my own.</p>
-    </div>
-    <div>
-      <h3 style="margin-bottom:24px">The path so far</h3>
-      <ol class="path" id="path"></ol>
-      <p class="note">Add your institutions and dates.</p>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="wrap">
-    <h2>Open to architectural assistant and design roles</h2>
-    <div class="links">
-      <a href="mailto:hello@jamesking.example">Email<span>hello@jamesking.example</span></a>
-      <a href="https://www.linkedin.com/">LinkedIn<span>linkedin.com/in/…</span></a>
-      <a href="https://www.instagram.com/">Instagram<span>@jamesking.design</span></a>
-    </div>
-    <p class="note" style="margin-top:12px">Sample contact details: replace with your own.</p>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <span>© 2027 James King</span>
-    <span>Part 2 Architectural Assistant. Not an ARB-registered architect.</span>
-  </div>
-</footer>
-
-<script>
-{
-/* placeholder drawings: swap each for a real photo */
-const draw={
-architecture:`<svg viewBox="0 0 300 580" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sk1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2a65a"/><stop offset="1" stop-color="#6d4b8f"/></linearGradient><linearGradient id="gl1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd88a"/><stop offset="1" stop-color="#e08a3c"/></linearGradient></defs><rect width="300" height="580" fill="url(#sk1)"/><circle cx="210" cy="150" r="44" fill="#ffd9a0" opacity=".8"/><path d="M0 330L90 290L170 310L300 270V580H0Z" fill="#4a3a63" opacity=".6"/><path d="M40 420V250L150 190L260 250V420Z" fill="#2b2433"/><path d="M150 190L260 250V420H150Z" fill="#1e1925"/><path d="M60 300H130V400H60Z" fill="url(#gl1)"/><path d="M170 290H240V400H170Z" fill="url(#gl1)" opacity=".85"/><path d="M95 300V400M205 290V400" stroke="#2b2433" stroke-width="3"/><path d="M0 420H300V580H0Z" fill="#1a1520"/><path d="M60 420H130L150 580H40Z" fill="#ffd88a" opacity=".18"/></svg>`,
-furniture:`<svg viewBox="0 0 300 580" preserveAspectRatio="xMidYMid slice"><rect width="300" height="580" fill="#c96f3b"/><rect y="400" width="300" height="180" fill="#8e4524"/><ellipse cx="150" cy="430" rx="95" ry="14" fill="#5e2c16" opacity=".6"/><path d="M95 160C95 150 105 145 115 145H185C195 145 205 150 205 160L200 300H100Z" fill="#e8c39a"/><path d="M80 300H220L215 330H85Z" fill="#f3d6b3"/><path d="M85 330L75 430M215 330L225 430M110 330L105 420M190 330L195 420" stroke="#3b2414" stroke-width="7" stroke-linecap="round"/><path d="M110 170H190" stroke="#c99a6c" stroke-width="3"/></svg>`,
-product:`<svg viewBox="0 0 300 580" preserveAspectRatio="xMidYMid slice"><rect width="300" height="580" fill="#2f7f86"/><rect y="420" width="300" height="160" fill="#1f565b"/><path d="M150 140L230 250H70Z" fill="#f4e3b5"/><path d="M150 140L230 250H150Z" fill="#e2c98a"/><ellipse cx="150" cy="250" rx="80" ry="12" fill="#fff6d8"/><path d="M150 262V420" stroke="#e9eef0" stroke-width="7"/><ellipse cx="150" cy="425" rx="52" ry="10" fill="#e9eef0"/><path d="M70 262L20 580H280L230 262Z" fill="#fff6d8" opacity=".12"/></svg>`,
-jewellery:`<svg viewBox="0 0 300 580" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="au" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7a3"/><stop offset="1" stop-color="#b8862b"/></linearGradient></defs><rect width="300" height="580" fill="#6b1f3a"/><rect y="400" width="300" height="180" fill="#4a1427"/><ellipse cx="150" cy="420" rx="80" ry="12" fill="#2a0b16" opacity=".6"/><circle cx="150" cy="320" r="78" fill="none" stroke="url(#au)" stroke-width="18"/><path d="M118 222L150 180L182 222L150 246Z" fill="#cfe7ff"/><path d="M150 180L182 222L150 246Z" fill="#94bde6"/><path d="M118 222H182" stroke="#ffffff" stroke-width="2"/></svg>`
-};
-const areas=[
-  {bg:"#7a5a86",id:"architecture",name:"Architecture",intro:"Academic and practice work, from masterplans to details.",projects:[
-    ["Riverside Community Workshop","Masters thesis","A timber-framed making space on a post-industrial riverbank."],
-    ["Courtyard Housing","Masters studio","Twelve low-rise homes around shared courtyards."],
-    ["Market Hall Retrofit","Degree project","A Victorian market hall reworked for year-round use."]]},
-  {bg:"#c96f3b",id:"furniture",name:"Furniture",intro:"Pieces designed at the scale of the body.",projects:[
-    ["Oak lounge chair","Personal project","Steam-bent oak frame with a woven seat."],
-    ["Fold-flat desk","Concept","A wall-hung desk for small flats."]]},
-  {bg:"#2f7f86",id:"product",name:"Product design",intro:"Everyday objects, made simpler.",projects:[
-    ["Cone table lamp","Concept","Spun aluminium shade on a weighted steel base."],
-    ["Gym bottle","Concept","A one-hand flask designed around grip and training."]]},
-  {bg:"#6b1f3a",id:"jewellery",name:"Jewellery",intro:"Small objects with an architectural eye.",projects:[
-    ["Section ring","Personal project","A signet ring cut like a building section."],
-    ["Cufflink pair","Concept","Brass cufflinks drawn from roof forms."]]}
-];
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-
-document.getElementById('work').innerHTML=areas.map((a,i)=>`<a href="#${a.id}" class="tile"><div class="pic">${draw[a.id]}</div><div class="cap"><span class="bar"></span><span class="num">0${i+1}</span><span class="name">${esc(a.name)}</span><span class="more">View ${a.projects.length} projects →</span></div></a>`).join('');
-
-document.getElementById('disciplines').innerHTML=areas.map((a,i)=>`<section id="${a.id}"><div class="wrap"><div class="head"><div><h2>${esc(a.name)}</h2>${i===0?'<p class="note" style="margin-top:8px">Sample projects and drawings: swap in your own photos and write-ups.</p>':''}</div><p>${esc(a.intro)}</p></div><div class="grid">${a.projects.map(([t,k,d])=>`<article class="card"><div class="thumb" style="background:${a.bg}">${draw[a.id].replace(/id="(\w+)"/g,`id="$1${i}${t.length}"`).replace(/url\(#(\w+)\)/g,`url(#$1${i}${t.length})`).replace('viewBox="0 0 300 580" preserveAspectRatio="xMidYMid slice"','viewBox="-60 130 420 315" preserveAspectRatio="xMidYMid meet"')}</div><span class="meta">${esc(k)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('')}</div></div></section>`).join('');
-
-const path=[
-  ["Architecture degree","Part 1. Design studio, history and technology."],
-  ["Masters in architecture","Part 2. Thesis and advanced design studio."],
-  ["Sales role","Client-facing, target-driven, commercially minded."],
-  ["Now","Building my portfolio and seeking a Part 2 architectural assistant role.","now"]
-];
-document.getElementById('path').innerHTML=path.map(([a,b,c])=>`<li class="${c||''}"><b>${a}</b><span>${b}</span></li>`).join('');
-}
-</script>
+<section id="work"><div class="wrap">
+  <div class="head"><h2>Selected work</h2><div class="filters" id="filters"></div></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+<section><div class="wrap split">
+  <h2>About</h2>
+  <div><p id="about-lede" style="font-size:18px"></p><div class="btns"><a class="btn" href="about.html">More about me, CV and skills →</a></div></div>
+</div></section>
+<section id="contact"></section>
+<footer id="ft"></footer>
+<script src="content.js"></script>
+<script src="site.js"></script>
 </body>
 </html>
