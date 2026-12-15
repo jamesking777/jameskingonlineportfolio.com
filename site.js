@@ -96,7 +96,7 @@ if (page === 'about') {
   const tl = list => list.map(e => `<li><span>${t(e.years)}</span><div><b>${t(e.title)}</b><br><span>${t(e.place)}</span>${e.note ? `<br><span>${t(e.note)}</span>` : ''}</div></li>`).join('');
   $('main').innerHTML = `
     <div class="wrap p-top split" style="align-items:end"><div><h1>About</h1><p class="role">${esc(S.role)}, ${t(S.location)}</p></div><p class="p-sum">${t(S.approach)}</p></div>
-    <section><div class="wrap split"><div>${img(S.portrait, '[Portrait photo]', 'portrait')}</div><div class="bio">${S.bio.map(b => `<p>${t(b)}</p>`).join('')}${downloads()}</div></div></section>
+    <section><div class="wrap"><div class="bio">${S.bio.map(b => `<p>${t(b)}</p>`).join('')}${downloads()}</div><div class="ph-wrap">${img(S.portrait, '[Portrait photo]', 'portrait')}</div></div></section>
     <section><div class="wrap split"><div><h2>Education</h2><ul class="tl" style="margin-top:20px">${tl(S.education)}</ul></div><div><h2>Experience</h2><ul class="tl" style="margin-top:20px">${tl(S.experience)}</ul></div></div></section>
     <section><div class="wrap split"><div><h2>Skills</h2><div class="chips" style="margin-top:20px">${S.skills.map(s => `<span>${t(s)}</span>`).join('')}</div></div><div><h2>Software</h2><div class="chips" style="margin-top:20px">${S.software.map(s => `<span>${t(s)}</span>`).join('')}</div></div></div></section>
     <section id="contact">${contact()}</section>`;

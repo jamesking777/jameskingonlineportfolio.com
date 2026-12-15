@@ -217,3 +217,5 @@ nav a{padding:15px 12px 9px}
 .pj-img .img:has(img){aspect-ratio:auto;background:none}
 .pj-img .img img{height:auto;object-fit:contain}
 .pj-img figure:first-child .img:has(img){aspect-ratio:auto}
+.bio p{font-size:clamp(18px,1.8vw,22px);line-height:1.55;max-width:42em}
+.ph-wrap{margin-top:36px;max-width:620px}
