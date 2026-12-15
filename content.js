@@ -29,7 +29,7 @@ window.SITE = {
   /* ---------- ABOUT PAGE ---------- */
   portrait: "images/portrait.jpg?v2",              // e.g. "images/portrait.jpg"
   bio: [
-    "Part 2 Architectural Assistant with a strong passion for mid-century modernist architecture, particularly the works of Le Corbusier, Frank Lloyd Wright and Mies van der Rohe. I am a firm advocate of the principle “form follows function” and believe that architects have a vital responsibility to integrate sustainability as a core consideration in every project."
+    "I'm passionate about modernist architecture, particularly the work of Le Corbusier, Frank Lloyd Wright and Mies van der Rohe. I'm a firm advocate of “form follows function”, and I believe architects have a vital responsibility to make sustainability a core consideration in every project."
   ],
   approach: "",
 
