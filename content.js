@@ -15,7 +15,7 @@
 window.SITE = {
   name: "James King",
   role: "Part 2 Architectural Assistant",          // never "Architect" until ARB-registered
-  location: "[City], UK",
+  location: "London, UK",
   intro: "Designer working across architecture, furniture, product and jewellery.",
   available: "[Available from January 2027]",
 
