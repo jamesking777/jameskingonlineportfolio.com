@@ -18,7 +18,7 @@ window.SITE = {
   location: "London, UK",
   logo: "images/jk-logo.svg",                // your logo, e.g. "images/logo.png". Also used as the browser tab icon
   intro: "Designer working across architecture, furniture, product and jewellery.",
-  available: "[Available from January 2027]",
+  available: "Available immediately, no notice period",
 
   email: "jamesking777@googlemail.com",
   linkedin: "https://www.linkedin.com/in/jameskingarch/",
