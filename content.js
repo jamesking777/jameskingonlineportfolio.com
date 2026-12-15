@@ -27,7 +27,7 @@ window.SITE = {
   portfolioPdf: "",          // e.g. "files/James-King-Portfolio.pdf"
 
   /* ---------- ABOUT PAGE ---------- */
-  portrait: "images/portrait.jpg?v3",              // e.g. "images/portrait.jpg"
+  portrait: "images/portrait.jpg?v4",              // e.g. "images/portrait.jpg"
   bio: [
     "I'm passionate about modernist architecture, particularly the work of Le Corbusier, Frank Lloyd Wright and Mies van der Rohe. I'm a firm advocate of “form follows function”, and I believe architects have a vital responsibility to make sustainability a core consideration in every project."
   ],
