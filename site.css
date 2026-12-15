@@ -221,3 +221,7 @@ nav a{padding:15px 12px 9px}
 .ph-wrap{margin-top:36px;max-width:620px}
 .ab-name{margin-top:22px;font-family:"League Spartan",Jost,sans-serif;font-weight:600;font-size:clamp(22px,2.4vw,30px);color:var(--white);letter-spacing:.14em;text-transform:uppercase;line-height:1.1}
 .ab-role{margin-top:8px;font-family:"League Spartan",Jost,sans-serif;font-size:13px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.ab-top{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:start;padding-bottom:clamp(44px,6vw,84px)}
+.ab-top .bio{margin-top:36px}
+.ab-top .ph-wrap{margin-top:0;max-width:none}
+@media(max-width:860px){.ab-top{grid-template-columns:minmax(0,1fr)}}
