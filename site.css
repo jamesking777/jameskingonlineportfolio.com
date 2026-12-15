@@ -198,3 +198,15 @@ h2::after{width:72px;height:5px;background:linear-gradient(var(--acc),var(--acc)
 .feat::after,.pj-img figure:first-child .img::after{bottom:10px;right:10px;border-left:0;border-top:0}
 header{border-bottom:1px solid var(--line);box-shadow:0 3px 0 -2px var(--line)}
 .feat-cap a{font-family:"Josefin Sans",Jost,sans-serif;font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+
+/* ---------- mid-century modern: League Spartan display (1950s geometric advertising type) ---------- */
+h1,h2,h3,.statement,.name,.ix .tt,.next b,.card h3{font-family:"League Spartan",Jost,"Futura",sans-serif;font-weight:600;letter-spacing:-.02em}
+.statement{font-weight:500;font-size:clamp(30px,4vw,54px);line-height:1.05;letter-spacing:-.025em}
+.statement b{font-weight:700;color:var(--acc)}
+h1{font-weight:700;letter-spacing:-.03em}
+h2{text-transform:none;letter-spacing:-.02em;font-weight:700;font-size:clamp(28px,3.4vw,42px)}
+.ix .tt{font-weight:600;font-size:clamp(20px,2.2vw,28px);letter-spacing:-.015em}
+.logo{font-family:"League Spartan",Jost,sans-serif;font-weight:700;font-size:16px;letter-spacing:.18em;padding-top:2px}
+.lab,.ix-h,.ix .n,.ix span:nth-child(3),.ix span:nth-child(4),.ix span:nth-child(5),.feat-cap span,.feat-cap a,.facts b,.pj-txt dt,figcaption,.num,.tl>li>span,.filters sup,footer,nav a,.back,.note,.pj-txt h3,.filters button,.views button,.btn{font-family:"League Spartan",Jost,sans-serif;font-weight:500;letter-spacing:.12em;padding-top:1px}
+h2::after{width:48px;height:4px;background:var(--acc);border-radius:2px}
+nav a{padding:15px 12px 9px}
