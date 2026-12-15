@@ -32,8 +32,8 @@ const downloads = () => `<div class="btns">${S.cv ? `<a class="btn" href="${esc(
 if (page === 'home') {
   const P = S.projects, f0 = P[0];
   $('statement').innerHTML = `<b>${esc(S.name)}</b> is a ${esc(S.role)} based in ${t(S.location)}, working across architecture, furniture, product and jewellery design.`;
-  $('feature').innerHTML = `<a href="project.html?p=${encodeURIComponent(f0.slug)}">${img(f0.hero, `[Hero image: ${f0.title.replace(/[\[\]]/g, '')}]`, 'feat')}</a><div class="feat-cap"><a href="project.html?p=${encodeURIComponent(f0.slug)}">${t(f0.title)}</a><span>${t(f0.type)}, ${t(f0.year)}</span></div>`;
-  const fl = ['all', ...S.disciplines.map(d => d.id)];
+  $('feature').innerHTML = `<a href="project.html?p=${encodeURIComponent(f0.slug)}">${img(f0.hero, `[Hero image: ${f0.title.replace(/[\[\]]/g, '')}]`, 'feat')}</a><div class="feat-cap"><a href="project.html?p=${encodeURIComponent(f0.slug)}">${t(f0.title)}</a><span>${[f0.type, f0.year].filter(Boolean).map(t).join(', ')}</span></div>`;
+  const fl = ['all', ...S.disciplines.filter(d => P.some(p => p.discipline === d.id)).map(d => d.id)];
   $('filters').innerHTML = fl.map(f => `<button type="button" id="f-${f}" data-f="${f}" aria-pressed="${f === 'all'}">${f === 'all' ? 'All' : esc(disc(f).name)} <sup>${f === 'all' ? P.length : P.filter(p => p.discipline === f).length}</sup></button>`).join('');
   let cur = 'all', view = 'index';
   try { view = localStorage.getItem('jk-view') || 'index'; } catch (e) {}
@@ -47,7 +47,7 @@ if (page === 'home') {
     $('list').innerHTML = view === 'index'
       ? `<div class="ix-h"><span>No.</span><span>Project</span><span>Discipline</span><span>Type</span><span>Year</span></div>` +
         list.map(p => `<a class="ix" href="${href(p)}" data-slug="${esc(p.slug)}"><span class="n">${String(P.indexOf(p) + 1).padStart(2, '0')}</span><span class="tt">${t(p.title)}</span><span>${esc(disc(p.discipline).name)}</span><span>${t(p.type)}</span><span>${t(p.year)}</span>${img(p.hero, alt(p), 'mini')}</a>`).join('')
-      : list.map(p => `<a class="card" href="${href(p)}">${img(p.hero, alt(p))}<h3>${t(p.title)}</h3><span class="lab">${esc(disc(p.discipline).name)}, ${t(p.year)}</span></a>`).join('');
+      : list.map(p => `<a class="card" href="${href(p)}">${img(p.hero, alt(p))}<h3>${t(p.title)}</h3><span class="lab">${[esc(disc(p.discipline).name), t(p.year)].filter(Boolean).join(', ')}</span></a>`).join('');
   };
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-f]'); if (b) { cur = b.dataset.f; show(); }
