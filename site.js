@@ -23,8 +23,8 @@ const contact = () => `<div class="wrap"><div class="split"><div><h2>Get in touc
   <p class="lab" style="margin-top:12px;font-size:17px">${t(S.available)}. Open to architectural assistant and design roles.</p></div>
   <div><div class="links" style="margin-top:0">
     <a href="mailto:${isPh(S.email) ? '' : esc(S.email)}">Email<span>${t(S.email)}</span></a>
-    <a href="${url(S.linkedin)}">LinkedIn<span>${t(S.linkedin.replace(/^https?:\/\/(www\.)?/, ''))}</span></a>
-    <a href="${url(S.instagram)}">Instagram<span>${t(S.instagram.replace(/^https?:\/\/(www\.)?/, ''))}</span></a>
+    <a href="${url(S.linkedin)}">LinkedIn<span>${t(S.linkedin.replace(/^https?:\/\/(www\.)?/, '').replace(/\/+$/, ''))}</span></a>
+    <a href="${url(S.instagram)}">Instagram<span>${isPh(S.instagram) ? t(S.instagram) : '@' + esc(S.instagram.replace(/\/+$/, '').split('/').pop())}</span></a>
   </div>${downloads()}</div></div></div>`;
 const downloads = () => `<div class="btns">${S.cv ? `<a class="btn" href="${esc(S.cv)}">Download CV</a>` : ''}${S.portfolioPdf ? `<a class="btn" href="${esc(S.portfolioPdf)}">Portfolio PDF</a>` : ''}</div>`;
 

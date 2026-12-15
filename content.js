@@ -19,9 +19,9 @@ window.SITE = {
   intro: "Designer working across architecture, furniture, product and jewellery.",
   available: "[Available from January 2027]",
 
-  email: "[you@example.com]",
-  linkedin: "[https://www.linkedin.com/in/your-name]",
-  instagram: "[https://www.instagram.com/your-handle]",
+  email: "jamesking777@googlemail.com",
+  linkedin: "https://www.linkedin.com/in/jameskingarch/",
+  instagram: "https://www.instagram.com/jamesking.arch/",
   cv: "",                    // e.g. "files/James-King-CV.pdf"
   portfolioPdf: "",          // e.g. "files/James-King-Portfolio.pdf"
 
