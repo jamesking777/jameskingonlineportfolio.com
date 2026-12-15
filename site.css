@@ -210,3 +210,6 @@ h2{text-transform:none;letter-spacing:-.02em;font-weight:700;font-size:clamp(28p
 .lab,.ix-h,.ix .n,.ix span:nth-child(3),.ix span:nth-child(4),.ix span:nth-child(5),.feat-cap span,.feat-cap a,.facts b,.pj-txt dt,figcaption,.num,.tl>li>span,.filters sup,footer,nav a,.back,.note,.pj-txt h3,.filters button,.views button,.btn{font-family:"League Spartan",Jost,sans-serif;font-weight:500;letter-spacing:.12em;padding-top:1px}
 h2::after{width:48px;height:4px;background:var(--acc);border-radius:2px}
 nav a{padding:15px 12px 9px}
+.logo .nm{display:flex;flex-direction:column;gap:3px;line-height:1}
+.logo small{font-size:10.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+@media(max-width:420px){.logo small{font-size:9px;letter-spacing:.1em}}

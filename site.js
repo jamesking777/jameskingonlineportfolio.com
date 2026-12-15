@@ -14,7 +14,7 @@ const page = document.body.dataset.page;
 if (S.logo && !document.querySelector('link[rel=icon]')) { const l = document.createElement('link'); l.rel = 'icon'; l.href = S.logo; document.head.appendChild(l); }
 
 // header and footer
-$('hd').innerHTML = `<div class="wrap"><a class="logo" href="index.html">${S.logo ? `<img src="${esc(S.logo)}" alt="">` : '<i></i>'}${esc(S.name)}</a><nav>
+$('hd').innerHTML = `<div class="wrap"><a class="logo" href="index.html">${S.logo ? `<img src="${esc(S.logo)}" alt="">` : '<i></i>'}<span class="nm">${esc(S.name)}<small>${esc(S.role)}</small></span></a><nav>
   <a href="index.html#work" class="${page === 'project' ? 'on' : ''}">Work</a>
   <a href="about.html" class="${page === 'about' ? 'on' : ''}">About</a>
   <a href="${page === 'about' ? '' : 'index.html'}#contact">Contact</a></nav></div>`;
