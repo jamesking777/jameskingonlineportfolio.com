@@ -11,9 +11,10 @@ const img = (src, label, cls = '') => `<div class="img ${cls}">${src ? `<img src
 const fig = f => `<figure>${img(f.src, f.caption)}<figcaption>${t(f.caption)}</figcaption></figure>`;
 const disc = id => S.disciplines.find(d => d.id === id) || { name: id };
 const page = document.body.dataset.page;
+if (S.logo) { const l = document.createElement('link'); l.rel = 'icon'; l.href = S.logo; document.head.appendChild(l); }
 
 // header and footer
-$('hd').innerHTML = `<div class="wrap"><a class="logo" href="index.html"><i></i>${esc(S.name)}</a><nav>
+$('hd').innerHTML = `<div class="wrap"><a class="logo" href="index.html">${S.logo ? `<img src="${esc(S.logo)}" alt="">` : '<i></i>'}${esc(S.name)}</a><nav>
   <a href="index.html#work" class="${page === 'project' ? 'on' : ''}">Work</a>
   <a href="about.html" class="${page === 'about' ? 'on' : ''}">About</a>
   <a href="${page === 'about' ? '' : 'index.html'}#contact">Contact</a></nav></div>`;
@@ -30,7 +31,7 @@ const downloads = () => `<div class="btns">${S.cv ? `<a class="btn" href="${esc(
 
 if (page === 'home') {
   const P = S.projects, f0 = P[0];
-  $('statement').innerHTML = `${esc(S.name)} is a ${esc(S.role)} based in ${t(S.location)}, working across architecture, furniture, product and jewellery design.`;
+  $('statement').innerHTML = `<b>${esc(S.name)}</b> is a ${esc(S.role)} based in ${t(S.location)}, working across architecture, furniture, product and jewellery design.`;
   $('feature').innerHTML = `<a href="project.html?p=${encodeURIComponent(f0.slug)}">${img(f0.hero, `[Hero image: ${f0.title.replace(/[\[\]]/g, '')}]`, 'feat')}</a><div class="feat-cap"><a href="project.html?p=${encodeURIComponent(f0.slug)}">${t(f0.title)}</a><span>${t(f0.type)}, ${t(f0.year)}</span></div>`;
   const fl = ['all', ...S.disciplines.map(d => d.id)];
   $('filters').innerHTML = fl.map(f => `<button type="button" id="f-${f}" data-f="${f}" aria-pressed="${f === 'all'}">${f === 'all' ? 'All' : esc(disc(f).name)} <sup>${f === 'all' ? P.length : P.filter(p => p.discipline === f).length}</sup></button>`).join('');

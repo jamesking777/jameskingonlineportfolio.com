@@ -1,11 +1,11 @@
 :root{color-scheme:dark;--bg:#193828;--ink:#efe9dc;--white:#fbf8f1;--mute:#a9bcae;--line:#2c5040;--card:#204330;--ph:#224633;--acc:#c9a96e;--acc2:#e6d3a8;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Jost,"Futura","Century Gothic",system-ui,sans-serif;font-weight:400;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:var(--ink)}a:hover{color:var(--white)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}
-h1,h2,h3{margin:0;font-weight:750;font-stretch:88%;line-height:1.05;color:var(--white)}
+h1,h2,h3{margin:0;font-weight:500;line-height:1.05;color:var(--white);letter-spacing:-.01em}
 h1{font-size:clamp(40px,6vw,72px);line-height:1;letter-spacing:-.02em}
 h2{font-size:clamp(28px,3.6vw,42px);letter-spacing:-.015em}
 h3{font-size:19px;line-height:1.25}
@@ -53,7 +53,7 @@ figcaption{font-size:14px;color:var(--mute)}
 
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:28px}
 .filters{display:flex;flex-wrap:wrap;gap:8px}
-.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);font:600 15px Archivo,system-ui,sans-serif;cursor:pointer}
+.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);font:600 15px Jost,system-ui,sans-serif;cursor:pointer}
 .filters button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#193828}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:36px 24px}
 .card{display:flex;flex-direction:column;gap:10px;text-decoration:none}
@@ -116,7 +116,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .bar2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}
 .filters sup{font-size:11px;opacity:.7}
 .views{display:flex;gap:4px}
-.views button{min-height:44px;padding:0 14px;background:none;border:0;color:var(--mute);font:600 15px Archivo,system-ui,sans-serif;cursor:pointer;border-bottom:2px solid transparent}
+.views button{min-height:44px;padding:0 14px;background:none;border:0;color:var(--mute);font:600 15px Jost,system-ui,sans-serif;cursor:pointer;border-bottom:2px solid transparent}
 .views button[aria-pressed=true]{color:var(--white);border-color:var(--acc)}
 .ix-h,.ix{display:grid;grid-template-columns:3.5em minmax(0,3fr) minmax(0,1.3fr) minmax(0,1.6fr) 5em;gap:16px;align-items:center}
 .ix-h{font-size:13px;color:var(--mute);padding:0 0 10px;border-bottom:1px solid var(--line)}
@@ -153,3 +153,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 .pj-img{display:flex;flex-direction:column;gap:36px}
 .pj-img .img{aspect-ratio:3/2}
 @media(max-width:860px){.pj{grid-template-columns:minmax(0,1fr)}.pj-txt{position:static}}
+
+/* ---------- modernist type: Jost display + Plex Mono title-block labels ---------- */
+.logo{font-weight:500;font-size:20px;letter-spacing:.02em;font-stretch:normal}
+.logo img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+.statement{font-weight:400;font-stretch:normal;letter-spacing:-.02em;line-height:1.1}
+.statement b{font-weight:600}
+.name,.next b,.ix .tt{font-weight:500;font-stretch:normal}
+.lab,.ix-h,.ix .n,.ix span:nth-child(3),.ix span:nth-child(4),.ix span:nth-child(5),.feat-cap span,.facts b,.pj-txt dt,figcaption,.num,.tl>li>span,.filters sup,footer,nav a,.back,.note{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;letter-spacing:.02em}
+nav a{font-size:13.5px}
+.pj-txt h3{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.08em}
+.filters button,.views button,.btn{font-family:Jost,system-ui,sans-serif;font-weight:500}
+h2{font-weight:400;letter-spacing:-.02em}
