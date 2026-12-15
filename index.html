@@ -13,12 +13,13 @@
 <body data-page="home">
 <header id="hd"></header>
 <main id="top" class="wrap">
-  <div class="intro"><div><h1 id="name">James King</h1><p class="role" id="role"></p></div><p id="lede"></p></div>
-  <div class="tiles" id="tiles"></div>
+  <h1 class="statement" id="statement">James King, Part 2 Architectural Assistant.</h1>
+  <div id="feature"></div>
 </main>
-<section id="work"><div class="wrap">
-  <div class="head"><h2>Selected work</h2><div class="filters" id="filters"></div></div>
-  <div class="grid" id="grid"></div>
+<section id="work" style="margin-top:56px"><div class="wrap">
+  <div class="bar2"><div class="filters" id="filters"></div>
+    <div class="views"><button type="button" id="v-index" data-v="index">Index</button><button type="button" id="v-grid" data-v="grid">Grid</button></div></div>
+  <div id="list"></div>
 </div></section>
 <section><div class="wrap split">
   <h2>About</h2>
@@ -26,6 +27,8 @@
 </div></section>
 <section id="contact"></section>
 <footer id="ft"></footer>
+<div id="preview" hidden></div>
+<noscript><p class="wrap">This portfolio needs JavaScript turned on to show its projects.</p></noscript>
 <script src="content.js"></script>
 <script src="site.js"></script>
 </body>

@@ -29,22 +29,38 @@ const contact = () => `<div class="wrap"><div class="split"><div><h2>Get in touc
 const downloads = () => `<div class="btns">${S.cv ? `<a class="btn" href="${esc(S.cv)}">Download CV</a>` : ''}${S.portfolioPdf ? `<a class="btn" href="${esc(S.portfolioPdf)}">Portfolio PDF</a>` : ''}</div>`;
 
 if (page === 'home') {
-  $('name').textContent = S.name;
-  $('role').innerHTML = `${esc(S.role)}, ${t(S.location)}`;
-  $('lede').innerHTML = t(S.intro);
-  $('tiles').innerHTML = S.disciplines.map((d, i) => {
-    const n = S.projects.filter(p => p.discipline === d.id).length;
-    return `<a href="#work" data-f="${esc(d.id)}" class="tile">${img(d.image, `[${d.name} image]`)}<div class="cap"><span class="bar"></span><span class="num">0${i + 1}</span><span class="name">${esc(d.name)}</span><span class="more">View ${n} project${n === 1 ? '' : 's'} →</span></div></a>`;
-  }).join('');
+  const P = S.projects, f0 = P[0];
+  $('statement').innerHTML = `${esc(S.name)} is a ${esc(S.role)} based in ${t(S.location)}, working across architecture, furniture, product and jewellery design.`;
+  $('feature').innerHTML = `<a href="project.html?p=${encodeURIComponent(f0.slug)}">${img(f0.hero, `[Hero image: ${f0.title.replace(/[\[\]]/g, '')}]`, 'feat')}</a><div class="feat-cap"><a href="project.html?p=${encodeURIComponent(f0.slug)}">${t(f0.title)}</a><span>${t(f0.type)}, ${t(f0.year)}</span></div>`;
   const fl = ['all', ...S.disciplines.map(d => d.id)];
-  $('filters').innerHTML = fl.map(f => `<button type="button" id="f-${f}" data-f="${f}" aria-pressed="${f === 'all'}">${f === 'all' ? 'All' : esc(disc(f).name)}</button>`).join('');
-  const show = f => {
-    fl.forEach(x => $('f-' + x).setAttribute('aria-pressed', x === f));
-    $('grid').innerHTML = S.projects.filter(p => f === 'all' || p.discipline === f).map(p =>
-      `<a class="card" href="project.html?p=${encodeURIComponent(p.slug)}">${img(p.hero, `[Hero image: ${p.title.replace(/[\[\]]/g, '')}]`)}<span class="lab">${esc(disc(p.discipline).name)} · ${t(p.type)} · ${t(p.year)}</span><h3>${t(p.title)}</h3><p>${t(p.summary)}</p></a>`).join('');
+  $('filters').innerHTML = fl.map(f => `<button type="button" id="f-${f}" data-f="${f}" aria-pressed="${f === 'all'}">${f === 'all' ? 'All' : esc(disc(f).name)} <sup>${f === 'all' ? P.length : P.filter(p => p.discipline === f).length}</sup></button>`).join('');
+  let cur = 'all', view = 'index';
+  try { view = localStorage.getItem('jk-view') || 'index'; } catch (e) {}
+  const show = () => {
+    fl.forEach(x => $('f-' + x).setAttribute('aria-pressed', x === cur));
+    ['index', 'grid'].forEach(v => $('v-' + v).setAttribute('aria-pressed', v === view));
+    const list = P.filter(p => cur === 'all' || p.discipline === cur);
+    const href = p => `project.html?p=${encodeURIComponent(p.slug)}`;
+    const alt = p => `[Hero image: ${p.title.replace(/[\[\]]/g, '')}]`;
+    $('list').className = view;
+    $('list').innerHTML = view === 'index'
+      ? `<div class="ix-h"><span>No.</span><span>Project</span><span>Discipline</span><span>Type</span><span>Year</span></div>` +
+        list.map(p => `<a class="ix" href="${href(p)}" data-slug="${esc(p.slug)}"><span class="n">${String(P.indexOf(p) + 1).padStart(2, '0')}</span><span class="tt">${t(p.title)}</span><span>${esc(disc(p.discipline).name)}</span><span>${t(p.type)}</span><span>${t(p.year)}</span>${img(p.hero, alt(p), 'mini')}</a>`).join('')
+      : list.map(p => `<a class="card" href="${href(p)}">${img(p.hero, alt(p))}<h3>${t(p.title)}</h3><span class="lab">${esc(disc(p.discipline).name)}, ${t(p.year)}</span></a>`).join('');
   };
-  document.addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) show(b.dataset.f); });
-  show('all');
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-f]'); if (b) { cur = b.dataset.f; show(); }
+    const v = e.target.closest('[data-v]'); if (v) { view = v.dataset.v; try { localStorage.setItem('jk-view', view); } catch (e) {} show(); }
+  });
+  // hover preview that follows the cursor on the index list
+  const pv = $('preview');
+  document.addEventListener('mouseover', e => {
+    const r = e.target.closest('.ix'); if (!r) { pv.hidden = true; return; }
+    const p = P.find(x => x.slug === r.dataset.slug);
+    pv.innerHTML = img(p.hero, `[${p.title.replace(/[\[\]]/g, '')}]`); pv.hidden = false;
+  });
+  document.addEventListener('mousemove', e => { if (!pv.hidden) pv.style.transform = `translate(${e.clientX + 24}px, ${e.clientY - 120}px)`; });
+  show();
   $('about-lede').innerHTML = t(S.bio[0]);
   $('contact').innerHTML = contact();
 }
@@ -52,20 +68,27 @@ if (page === 'home') {
 if (page === 'project') {
   const slug = new URLSearchParams(location.search).get('p');
   const i = Math.max(0, S.projects.findIndex(p => p.slug === slug));
-  const p = S.projects[i], nx = S.projects[(i + 1) % S.projects.length];
+  const p = S.projects[i], nx = S.projects[(i + 1) % S.projects.length], pr = S.projects[(i - 1 + S.projects.length) % S.projects.length];
   document.title = `${p.title.replace(/[\[\]]/g, '')} | ${S.name}`;
-  const facts = [['Type', p.type], ['Year', p.year], ['Location', p.location], ['Scale', p.scale], ['My role', p.role], ['Tools', p.tools]].filter(f => f[1]);
-  const block = (h, txt, figs, cls) => (txt || figs.length) ? `<section><div class="wrap"><div class="story"><h2>${h}</h2><p>${t(txt)}</p></div>${figs.length ? `<div class="${cls}">${figs.map(fig).join('')}</div>` : ''}</div></section>` : '';
+  const facts = [['Discipline', disc(p.discipline).name], ['Type', p.type], ['Year', p.year], ['Location', p.location], ['Scale', p.scale], ['My role', p.role], ['Tools', p.tools]].filter(f => f[1]);
+  const txt = (h, s) => s ? `<h3>${h}</h3><p>${t(s)}</p>` : '';
+  const figs = [...(p.process || []), ...(p.drawings || []), ...(p.gallery || [])];
   $('main').innerHTML = `
-    <div class="wrap p-top"><a class="back" href="index.html#work">← All work</a><h1>${t(p.title)}</h1><p class="p-sum">${t(p.summary)}</p></div>
-    <div class="wrap">${img(p.hero, '[Hero image: your single strongest view of this project]', 'hero')}
-      <div class="facts">${facts.map(([k, v]) => `<div><b>${k}</b><span>${t(v)}</span></div>`).join('')}</div></div>
-    ${block('The brief', p.challenge, [], '')}
-    ${block('Design thinking', p.thinking, p.process || [], 'row')}
-    ${block('Resolution', p.resolution, p.drawings || [], 'stack')}
-    ${(p.gallery || []).length ? `<section><div class="wrap"><h2>Images</h2><div class="stack">${p.gallery.map(fig).join('')}</div></div></section>` : ''}
-    ${p.team ? `<section><div class="wrap"><p class="lab">Credits: ${t(p.team)}</p></div></section>` : ''}
-    <section><div class="wrap next"><a href="index.html#work" class="back">← All work</a><a href="project.html?p=${encodeURIComponent(nx.slug)}"><span class="lab">Next project →</span><b>${t(nx.title)}</b></a></div></section>`;
+    <div class="wrap pj">
+      <aside class="pj-txt">
+        <a class="back" href="index.html#work">← Index</a>
+        <h1>${t(p.title)}</h1>
+        <p class="p-sum">${t(p.summary)}</p>
+        <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${t(v)}</dd></div>`).join('')}</dl>
+        ${txt('The brief', p.challenge)}${txt('Design thinking', p.thinking)}${txt('Resolution', p.resolution)}
+        ${p.team ? `<p class="lab">Credits: ${t(p.team)}</p>` : ''}
+      </aside>
+      <div class="pj-img">
+        <figure>${img(p.hero, '[Hero image: your single strongest view of this project]')}</figure>
+        ${figs.map(fig).join('')}
+      </div>
+    </div>
+    <section><div class="wrap next"><a href="project.html?p=${encodeURIComponent(pr.slug)}"><span class="lab">← Previous</span><b>${t(pr.title)}</b></a><a href="project.html?p=${encodeURIComponent(nx.slug)}" style="text-align:end"><span class="lab">Next →</span><b>${t(nx.title)}</b></a></div></section>`;
 }
 
 if (page === 'about') {
