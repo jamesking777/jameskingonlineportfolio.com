@@ -165,3 +165,17 @@ nav a{font-size:13.5px}
 .pj-txt h3{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:.08em}
 .filters button,.views button,.btn{font-family:Jost,system-ui,sans-serif;font-weight:500}
 h2{font-weight:400;letter-spacing:-.02em}
+
+/* ---------- Art Deco styling: Federo display, tracked Jost capitals ---------- */
+h1,h2,h3,.statement,.logo,.name,.ix .tt,.next b,.feat-cap a,.card h3{font-family:Federo,Jost,"Futura",sans-serif;font-weight:400;letter-spacing:.01em}
+.statement{font-size:clamp(28px,3.6vw,48px);line-height:1.18;letter-spacing:.005em}
+.statement b{font-weight:400;color:var(--acc)}
+h1{letter-spacing:0}
+h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:.02em}
+.logo{font-size:17px;text-transform:uppercase;letter-spacing:.22em}
+.lab,.ix-h,.ix .n,.ix span:nth-child(3),.ix span:nth-child(4),.ix span:nth-child(5),.feat-cap span,.facts b,.pj-txt dt,figcaption,.num,.tl>li>span,.filters sup,footer,nav a,.back,.note,.pj-txt h3{font-family:Jost,system-ui,sans-serif;font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.16em}
+.filters button,.views button,.btn{text-transform:uppercase;letter-spacing:.14em;font-size:12.5px}
+.ix .tt{font-size:clamp(19px,2.1vw,26px)}
+.pj-txt h3{color:var(--acc)}
+h2::after{content:"";display:block;width:40px;height:1px;background:var(--acc);margin-top:16px}
+.feat-cap span{text-transform:none}
