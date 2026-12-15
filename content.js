@@ -16,7 +16,7 @@ window.SITE = {
   name: "James King",
   role: "Part 2 Architectural Assistant",          // never "Architect" until ARB-registered
   location: "London, UK",
-  logo: "images/logo-mark.svg",                // your logo, e.g. "images/logo.png". Also used as the browser tab icon
+  logo: "images/favicon.svg",                // your logo, e.g. "images/logo.png". Also used as the browser tab icon
   intro: "Designer working across architecture, furniture, product and jewellery.",
   available: "[Available from January 2027]",
 
