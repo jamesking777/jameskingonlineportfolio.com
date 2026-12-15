@@ -27,7 +27,7 @@ window.SITE = {
   portfolioPdf: "",          // e.g. "files/James-King-Portfolio.pdf"
 
   /* ---------- ABOUT PAGE ---------- */
-  portrait: "images/portrait.jpg?bw",              // e.g. "images/portrait.jpg"
+  portrait: "images/portrait.jpg?v2",              // e.g. "images/portrait.jpg"
   bio: [
     "Part 2 Architectural Assistant with a strong passion for mid-century modernist architecture, particularly the works of Le Corbusier, Frank Lloyd Wright and Mies van der Rohe. I am a firm advocate of the principle “form follows function” and believe that architects have a vital responsibility to integrate sustainability as a core consideration in every project."
   ],
