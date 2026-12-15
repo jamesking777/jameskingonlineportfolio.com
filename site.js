@@ -11,7 +11,7 @@ const img = (src, label, cls = '') => `<div class="img ${cls}">${src ? `<img src
 const fig = f => `<figure>${img(f.src, f.caption)}<figcaption>${t(f.caption)}</figcaption></figure>`;
 const disc = id => S.disciplines.find(d => d.id === id) || { name: id };
 const page = document.body.dataset.page;
-if (S.logo) { const l = document.createElement('link'); l.rel = 'icon'; l.href = S.logo; document.head.appendChild(l); }
+if (S.logo && !document.querySelector('link[rel=icon]')) { const l = document.createElement('link'); l.rel = 'icon'; l.href = S.logo; document.head.appendChild(l); }
 
 // header and footer
 $('hd').innerHTML = `<div class="wrap"><a class="logo" href="index.html">${S.logo ? `<img src="${esc(S.logo)}" alt="">` : '<i></i>'}${esc(S.name)}</a><nav>
