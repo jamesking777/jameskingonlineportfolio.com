@@ -179,3 +179,22 @@ h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:.02em}
 .pj-txt h3{color:var(--acc)}
 h2::after{content:"";display:block;width:40px;height:1px;background:var(--acc);margin-top:16px}
 .feat-cap span{text-transform:none}
+
+/* ---------- full Art Deco: Poiret One display, Josefin Sans capitals, brass deco details ---------- */
+h1,h2,h3,.statement,.name,.ix .tt,.next b,.feat-cap a,.card h3{font-family:"Poiret One",Federo,Jost,sans-serif;font-weight:400}
+.statement{font-size:clamp(30px,4vw,54px);line-height:1.15;letter-spacing:.02em}
+.statement b{color:var(--acc);font-weight:400}
+h1{letter-spacing:.03em}
+h2{letter-spacing:.06em;text-transform:uppercase;font-size:clamp(26px,3vw,36px)}
+.ix .tt{font-size:clamp(20px,2.2vw,28px);letter-spacing:.02em;font-weight:400}
+.logo{font-family:"Josefin Sans",Jost,sans-serif;font-weight:600;font-size:15px;letter-spacing:.32em;padding-top:3px}
+.lab,.ix-h,.ix .n,.ix span:nth-child(3),.ix span:nth-child(4),.ix span:nth-child(5),.feat-cap span,.facts b,.pj-txt dt,figcaption,.num,.tl>li>span,.filters sup,footer,nav a,.back,.note,.pj-txt h3,.filters button,.views button,.btn{font-family:"Josefin Sans",Jost,sans-serif;letter-spacing:.2em}
+/* stepped double rule under section headings */
+h2::after{width:72px;height:5px;background:linear-gradient(var(--acc),var(--acc)) 0 0/100% 1px no-repeat,linear-gradient(var(--acc),var(--acc)) 0 100%/60% 1px no-repeat}
+/* brass corner brackets on the featured image and project hero, like a Deco frame */
+.feat,.pj-img figure:first-child .img{position:relative}
+.feat::before,.feat::after,.pj-img figure:first-child .img::before,.pj-img figure:first-child .img::after{content:"";position:absolute;width:28px;height:28px;border:1px solid var(--acc);z-index:1;pointer-events:none}
+.feat::before,.pj-img figure:first-child .img::before{top:10px;left:10px;border-right:0;border-bottom:0}
+.feat::after,.pj-img figure:first-child .img::after{bottom:10px;right:10px;border-left:0;border-top:0}
+header{border-bottom:1px solid var(--line);box-shadow:0 3px 0 -2px var(--line)}
+.feat-cap a{font-family:"Josefin Sans",Jost,sans-serif;font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
