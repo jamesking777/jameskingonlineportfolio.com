@@ -34,15 +34,16 @@ window.SITE = {
   approach: "",
 
   education: [
-    { years: "[20XX–20XX]", title: "[MArch Architecture] (RIBA/ARB Part 2)", place: "[University name]", note: "[Thesis title, grade or prize]" },
-    { years: "[20XX–20XX]", title: "[BA (Hons) Architecture] (RIBA/ARB Part 1)", place: "[University name]", note: "[Grade or highlight]" }
+    { years: "2023–2025", title: "MArch Architecture (RIBA Part 2)", place: "University of Greenwich", note: "" },
+    { years: "2018–2021", title: "BA (Hons) Architecture (RIBA Part 1)", place: "Nottingham Trent University", note: "Awarded Best Sustainable Urban Landscaping Solution 2019 for a city planning scheme" }
   ],
   experience: [
-    { years: "[20XX–2026]", title: "[Job title]", place: "[Company]", note: "[What you did, one line. Lead with a result.]" },
-    { years: "[20XX–20XX]", title: "[Part 1 Architectural Assistant]", place: "[Practice name]", note: "[Projects, stages and tasks you worked on]" }
+    { years: "2024–2026", title: "Sales Assistant", place: "Dickies", note: "Achieved top monthly sales results multiple times, with customer service and stock management" },
+    { years: "2022–2023", title: "Architectural Assistant", place: "DS Squared Architects", note: "Residential new-builds and extensions, from measured surveys and concept design to planning submissions, technical drawing packages and construction stage. Contributed to over 10 approved developments." },
+    { years: "2021–2022", title: "Administrator / Negotiator", place: "Goldschmidt & Howland", note: "Prepared tenancy agreements, liaised with clients and landlords and coordinated property viewings" }
   ],
-  skills: ["[Design development]", "[Planning drawings]", "[Technical detailing]", "[Model making]", "[Client presentations]", "[Sales and negotiation]"],
-  software: ["[Revit]", "[AutoCAD]", "[Rhino]", "[SketchUp]", "[Enscape / V-Ray]", "[Adobe InDesign]", "[Photoshop]"],
+  skills: ["Design development", "Measured surveys", "Planning applications", "Technical drawing packages", "Sketching", "Rendering", "Model making and fabrication", "Presentation", "Branding and graphic layout", "Web design", "Client relations", "Communication", "Organisation", "Sales and negotiation"],
+  software: ["Revit", "AutoCAD", "SketchUp", "Rhino", "MicroStation", "V-Ray", "Twinmotion", "Adobe Photoshop", "Adobe Illustrator", "Adobe InDesign", "Premiere Pro", "Final Cut Pro", "Microsoft Office"],
 
   /* ---------- DISCIPLINES ----------
      Filters only show a discipline once it has at least one project. */
