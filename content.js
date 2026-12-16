@@ -70,32 +70,83 @@ window.SITE = {
       discipline: "university",
       title: "Ignition Automotive Centre",
       type: "University project",
-      year: "2023",
-      location: "",
+      year: "2023–24",
+      location: "RAF Grove, Oxfordshire",
       scale: "Ground, first and six upper levels",
-      role: "",
+      role: "MArch, Unit 16 ‘Stocktaking’, University of Greenwich",
       tools: "",
-      summary: "A car centre with its own race track, built to showcase cars, launch new models, test performance and host events. A sweeping brutalist concrete base of display floors and ramps carries two towers for public viewing, spectators and a VIP lounge, linked by a high-level bridge.",
-      challenge: "A destination for cars and the people who love them: a place to showcase cars, launch new models, test performance and host events. The programme brings together a race track, mechanics' workshops, a coffee shop, a bar, a gift shop and viewing platforms, so the circulation of both people and cars had to be considered from the start.",
-      thinking: "The design grew out of a series of concept collages exploring concrete car parks, ramps and the drama of cars moving through space.",
-      resolution: "The floor is polished concrete with underfloor heating, matching the brutalist exterior: it absorbs heat and releases it slowly through the day, while its finish bounces light onto the display vehicles. A full-height double-glazed curtain wall, 1.5 m panels set on the column centrelines to conceal the structure, hides an integrated fire-proof curtain that also blocks unwanted sun. The roof is a planted green roof over a 200 mm concrete slab, resolved with roof, fire curtain and foundation details at 1:5.",
+      summary: "A home for vintage and rare cars on a decommissioned RAF airfield in Oxfordshire, outside every low-emission zone, where classic cars can be worked on, driven and admired. Its curved, brutalist form grew from the same plaster-and-balloon technique used to design my own car.",
       team: "",
       hero: "images/projects/ignition-20.jpg",
-      process:  [ { src: "images/projects/ignition-19.jpg", caption: "Concept collages" } ],
-      drawings: [
-        { src: "images/projects/ignition-21.jpg", caption: "Level 00, ground floor plan, 1:250" },
-        { src: "images/projects/ignition-22.jpg", caption: "Level 01, first floor plan, 1:250" },
-        { src: "images/projects/ignition-23.jpg", caption: "Levels 02 to 08: public observation, spectators, VIP lounge and roof" },
-        { src: "images/projects/ignition-24.jpg", caption: "Elevations" },
-        { src: "images/projects/ignition-25.jpg", caption: "Elevations" },
-        { src: "images/projects/ignition-29.jpg", caption: "Roof detail, 1:5" },
-        { src: "images/projects/ignition-30.jpg", caption: "Fire curtain detail" },
-        { src: "images/projects/ignition-31.jpg", caption: "Foundation detail, 1:5" }
-      ],
-      gallery:  [
-        { src: "images/projects/ignition-26.jpg", caption: "Approach through the trees" },
-        { src: "images/projects/ignition-27.jpg", caption: "Interior display floor" },
-        { src: "images/projects/ignition-28.jpg", caption: "Under the concrete canopy" }
+      book: { src: "files/ignition-project-book.pdf", label: "Download the full project book", meta: "PDF, 41 pages, 10 MB" },
+      story: [
+        { title: "The brief",
+          text: ["Unit 16's brief, ‘Stocktaking’, was rooted in land. I read it as a project about land sensitivity and compromise, and found my way in through a personal passion: cars, and in particular the 1994 Toyota Soarer I restored between 2022 and 2023.",
+                 "In 2024 I had to part ways with that car because of the expansion of London's ULEZ. So I set out to design the opposite of a limit: a car hub where vintage and rare cars can be worked on, driven and admired."],
+          rows: [
+            [{ src: "images/projects/ignition/soarer.jpg", cap: "Restoring my Toyota Soarer, 2022–23" }]
+          ] },
+        { title: "Shaping with plaster",
+          text: ["The Soarer was designed by Calty Design Research, Toyota's Californian studio. One of its senior designers, Erwin Lui, filled balloons with plaster and shaped them by hand as they hardened, then photographed and projected the forms to find the car's curves.",
+                 "I repeated the experiment. Pouring plaster into balloons and manipulating it before it set taught me the limits and possibilities of moulding, and I suspect concrete behaves the same way: the texture and shape of the formwork is imprinted on the cast. I went on to texture experiments and fabric casting, and finally built a contraption for making fabric-formed plaster sculptures, which later became my Formwork project."],
+          rows: [
+            [{ src: "images/projects/ignition/balloons.jpg", cap: "Shaping plaster-filled balloons by hand" }],
+            [{ src: "images/projects/ignition/plaster-1.jpg", cap: "Balloon cast" }, { src: "images/projects/ignition/plaster-4.jpg", cap: "Balloon casts, bound with string" }],
+            [{ src: "images/projects/ignition/crumpled-1.jpg", cap: "Texture experiment" }, { src: "images/projects/ignition/crumpled-2.jpg", cap: "Texture experiment, detail" }],
+            [{ src: "images/projects/ignition/texture.jpg", cap: "Texture experiments" }, { src: "images/projects/ignition/fabric.jpg", cap: "Fabric casting" }],
+            [{ src: "images/projects/ignition/contraption.jpg", cap: "The fabric-forming contraption" }]
+          ] },
+        { title: "Finding the site",
+          text: ["The site had to sit outside every ULEZ and low-emission zone, so owners of older, non-compliant cars could visit without a charge. It also needed to be close to the people who own them: most of the UK's classic cars are in the south of England, in Kent, Essex and Surrey.",
+                 "Finally, it needed space and tarmac. Abandoned airfields have both, much like the Top Gear test track at Dunsfold Aerodrome. I chose RAF Grove, near Wantage in Oxfordshire, opened in 1942 and later used by the US Army Air Forces as a tactical air depot. The land is almost completely flat, has no trees to remove, and still has its long concrete runways."],
+          rows: [
+            [{ src: "images/projects/ignition/map-uk.jpg", cap: "Low-emission zones across the UK" }, { src: "images/projects/ignition/map-oxon.jpg", cap: "The site in Oxfordshire" }],
+            [{ src: "images/projects/ignition/site-circle.jpg", cap: "RAF Grove: wind and sun" }, { src: "images/projects/ignition/site-context.jpg", cap: "Response to context" }]
+          ] },
+        { title: "Working with the land",
+          text: ["The building sits about three quarters of the way down the old runway, which at a quarter of a mile is the exact length of a drag strip. Cars can build up real speed in front of spectators, and the noise stays well away from the homes to the south.",
+                 "The plan is turned slightly to catch the prevailing south-westerly wind, which ventilates the building and carries fumes away into a new belt of trees that acts as a carbon catch. The existing tarmac becomes the driving tracks, the flat ground avoids heavy excavation, and the rear façade overhangs the track so drivers are never dazzled by the sun."],
+          rows: [
+            [{ src: "images/projects/ignition/orientation.jpg", cap: "Orientation on the runway" }, { src: "images/projects/ignition/curves.jpg", cap: "Curves set out to road-legal turning dimensions" }]
+          ] },
+        { title: "Concept collages",
+          text: ["A series of concept collages explored the drama of cars and concrete: drag racing in front of brutalist towers, car stacks, and showrooms where the cars are the exhibition. They set the tone for a building that celebrates an aesthetic many would call undesirable."],
+          rows: [
+            [{ src: "images/projects/ignition/collage-5.jpg", cap: "" }, { src: "images/projects/ignition/collage-6.jpg", cap: "" }],
+            [{ src: "images/projects/ignition/collage-1.jpg", cap: "" }, { src: "images/projects/ignition/collage-2.jpg", cap: "" }],
+            [{ src: "images/projects/ignition/collage-3.jpg", cap: "" }, { src: "images/projects/ignition/collage-4.jpg", cap: "" }],
+            [{ src: "images/projects/ignition/collage-7.jpg", cap: "" }, { src: "images/projects/ignition/collage-8.jpg", cap: "" }]
+          ] },
+        { title: "Designed around the car",
+          text: ["The building has no sharp edges. Like car bodywork it is all curves, which also makes it easy to drive through, and every corner is set to road-legal turning dimensions. Ceilings are 5 m high, with a void linking the ground and first floors.",
+                 "Display bays on the first floor are 2.5 m by 6 m, set within a 9 m depth so cars can circulate and park with ease, and a ramp leads up to them. Everything sits on a 1.5 m structural grid. All services and circulation are gathered into two central cores, leaving the perimeter clear for the cars on show, and slender 305 × 305 mm columns let the building appear to float on glass. A bespoke curved bar and seating piece in white lacquered wood and stainless steel takes its cue from mushroom columns."],
+          rows: [
+            [{ src: "images/projects/ignition/parking.jpg", cap: "Display parking geometry" }, { src: "images/projects/ignition/grid.jpg", cap: "Layout on the 1.5 m grid, with two central cores" }],
+            [{ src: "images/projects/ignition/ramps.jpg", cap: "Testing the ramp to the first floor" }],
+            [{ src: "images/projects/ignition/columns.jpg", cap: "Column design" }, { src: "images/projects/ignition/bar-section-2.jpg", cap: "Bespoke bar and seating" }]
+          ] },
+        { title: "Plans and elevations",
+          text: ["The ground floor holds the entrance and help desk, a gift shop, a car vending machine, a VIP car display, a garage with dyno equipment, a driving simulator room, a café and an internal display track, the ‘catwalk’. Above, a viewing balcony and observation lounge overlook the display cars, and two towers rise to observation balconies, private offices, a commentators' area and a VIP ‘overview’ bar."],
+          rows: [
+            [{ src: "images/projects/ignition/plan-ground.jpg", cap: "Ground floor plan, 1:500" }],
+            [{ src: "images/projects/ignition/plan-first.jpg", cap: "First floor plan, 1:500" }],
+            [{ src: "images/projects/ignition-23.jpg", cap: "Upper levels: observation, spectators, VIP lounge and roof" }],
+            [{ src: "images/projects/ignition/elev-1.jpg", cap: "Rendered elevation" }, { src: "images/projects/ignition/elev-2.jpg", cap: "Rendered elevation" }],
+            [{ src: "images/projects/ignition/elev-3.jpg", cap: "Rendered elevation" }, { src: "images/projects/ignition/elev-4.jpg", cap: "Rendered elevation" }]
+          ] },
+        { title: "Detailing",
+          text: ["Full-height glazing in 1.5 m panels follows the column centrelines to hide the structure. Fire-resistant curtains are built into the ceiling and double as blackout blinds for grand reveals. Shallow pad and strip foundations use less concrete and labour than piles, which the light load does not need, and the floors are finished in 1 m square reflective tiles with fine 1.5 mm joints that echo the grid."],
+          rows: [
+            [{ src: "images/projects/ignition/glazing.jpg", cap: "Glazing and services" }, { src: "images/projects/ignition/floor-buildup.jpg", cap: "Floor build-up" }],
+            [{ src: "images/projects/ignition-29.jpg", cap: "Roof detail, 1:5" }],
+            [{ src: "images/projects/ignition-30.jpg", cap: "Fire curtain detail" }, { src: "images/projects/ignition-31.jpg", cap: "Foundation detail, 1:5" }]
+          ] },
+        { title: "The building",
+          text: ["A sweeping concrete base of display floors and ramps carries two towers linked by a high-level bridge. Polished concrete floors with underfloor heating absorb warmth and release it slowly through the day while bouncing light onto the cars, and a planted green roof tops the base."],
+          rows: [
+            [{ src: "images/projects/ignition-26.jpg", cap: "Approach through the trees" }],
+            [{ src: "images/projects/ignition-27.jpg", cap: "The display floor" }, { src: "images/projects/ignition-28.jpg", cap: "Under the concrete canopy" }]
+          ] }
       ]
     },
     {
