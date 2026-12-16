@@ -32,7 +32,37 @@ const downloads = () => `<div class="btns">${S.cv ? `<a class="btn" href="${esc(
 if (page === 'home') {
   const P = S.projects, f0 = P[0];
   $('statement').innerHTML = `<b>${esc(S.name)}</b> is a ${esc(S.role)} based in ${t(S.location)}, working across architecture, furniture, product and jewellery design.`;
-  $('feature').innerHTML = `<a href="project.html?p=${encodeURIComponent(f0.slug)}">${img(f0.hero, `[Hero image: ${f0.title.replace(/[\[\]]/g, '')}]`, 'feat')}</a><div class="feat-cap"><a href="project.html?p=${encodeURIComponent(f0.slug)}">${t(f0.title)}</a><span>${[f0.type, f0.year].filter(Boolean).map(t).join(', ')}</span></div>`;
+  const SL = (S.slideshow || [f0.slug]).map(sl => P.find(p => p.slug === sl)).filter(p => p && (p.slide || p.hero));
+  const hrefP = p => `project.html?p=${encodeURIComponent(p.slug)}`;
+  $('feature').innerHTML = `<div class="sl" role="region" aria-roledescription="carousel" aria-label="Featured projects" tabindex="0">
+    <div class="sl-track">${SL.map((p, i) => `<a class="sl-s${i ? '' : ' on'}" href="${hrefP(p)}" aria-hidden="${i ? 'true' : 'false'}" tabindex="${i ? -1 : 0}"><img src="${esc(p.slide || p.hero)}" alt="${esc(p.title)}" ${i ? 'loading="lazy"' : ''}><span class="sl-go">View project →</span></a>`).join('')}</div>
+    ${SL.length > 1 ? `<button type="button" class="sl-b sl-prev" aria-label="Previous project">←</button><button type="button" class="sl-b sl-next" aria-label="Next project">→</button><div class="sl-bar"><i></i></div>` : ''}
+  </div>
+  <div class="feat-cap"><a id="sl-t" href="${hrefP(SL[0])}">${t(SL[0].title)}</a><span id="sl-m"></span><span class="sl-dots">${SL.length > 1 ? SL.map((p, i) => `<button type="button" aria-label="Show ${esc(p.title)}" aria-current="${!i}">${String(i + 1).padStart(2, '0')}</button>`).join('') : ''}</span></div>`;
+  {
+    const root = document.querySelector('.sl'), sl = [...root.querySelectorAll('.sl-s')], dots = [...document.querySelectorAll('.sl-dots button')];
+    let k = 0, timer, paused = false;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches, DUR = 6000;
+    const meta = p => [p.type, p.year].filter(Boolean).map(t).join(', ');
+    const go = n => {
+      k = (n + sl.length) % sl.length;
+      sl.forEach((s, i) => { s.classList.toggle('on', i === k); s.setAttribute('aria-hidden', i !== k); s.tabIndex = i === k ? 0 : -1; });
+      dots.forEach((d, i) => d.setAttribute('aria-current', i === k));
+      $('sl-t').href = hrefP(SL[k]); $('sl-t').innerHTML = t(SL[k].title); $('sl-m').innerHTML = meta(SL[k]);
+      const bar = root.querySelector('.sl-bar i'); if (bar) { bar.style.animation = 'none'; bar.offsetWidth; bar.style.animation = still || paused ? 'none' : ''; }
+      clearTimeout(timer); if (!still && !paused && sl.length > 1) timer = setTimeout(() => go(k + 1), DUR);
+    };
+    const pause = v => { paused = v; root.classList.toggle('paused', v); go(k); };
+    root.querySelector('.sl-prev')?.addEventListener('click', () => go(k - 1));
+    root.querySelector('.sl-next')?.addEventListener('click', () => go(k + 1));
+    dots.forEach((d, i) => d.addEventListener('click', () => go(i)));
+    root.addEventListener('mouseenter', () => pause(true)); root.addEventListener('mouseleave', () => pause(false));
+    root.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(k - 1); if (e.key === 'ArrowRight') go(k + 1); });
+    let x0 = null;
+    root.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    root.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(k + (dx < 0 ? 1 : -1)); x0 = null; });
+    go(0);
+  }
   const fl = ['all', ...S.disciplines.filter(d => P.some(p => p.discipline === d.id)).map(d => d.id)];
   $('filters').innerHTML = fl.map(f => `<button type="button" id="f-${f}" data-f="${f}" aria-pressed="${f === 'all'}">${f === 'all' ? 'All' : esc(disc(f).name)} <sup>${f === 'all' ? P.length : P.filter(p => p.discipline === f).length}</sup></button>`).join('');
   let cur = 'all', view = 'index';
@@ -74,6 +104,27 @@ if (page === 'project') {
   const facts = [['Discipline', disc(p.discipline).name], ['Type', p.type], ['Year', p.year], ['Location', p.location], ['Scale', p.scale], ['My role', p.role], ['Tools', p.tools]].filter(f => f[1]);
   const txt = (h, s) => s ? `<h3>${h}</h3><p>${t(s)}</p>` : '';
   const figs = [...(p.process || []), ...(p.drawings || []), ...(p.gallery || [])];
+  const nav = `<section><div class="wrap next"><a href="project.html?p=${encodeURIComponent(pr.slug)}"><span class="lab">← Previous</span><b>${t(pr.title)}</b></a><a href="project.html?p=${encodeURIComponent(nx.slug)}" style="text-align:end"><span class="lab">Next →</span><b>${t(nx.title)}</b></a></div></section>`;
+  if (p.story) {
+    const cf = f => `<figure class="cs-fig"><img src="${esc(f.src)}" alt="${esc(f.title || f.cap)}" loading="lazy">${f.title || f.cap ? `<figcaption>${f.title ? `<b>${t(f.title)}</b>` : ''}${t(f.cap || '')}</figcaption>` : ''}</figure>`;
+    $('main').innerHTML = `
+    <article class="cs">
+      <div class="wrap cs-top">
+        <a class="back" href="index.html#work">← Index</a>
+        <p class="lab cs-kick">${[p.type, p.year].filter(Boolean).map(t).join(' · ')}</p>
+        <h1>${t(p.title)}</h1>
+        <p class="cs-lede">${t(p.summary)}</p>
+        <dl class="cs-facts">${facts.filter(f => f[0] !== 'Type' && f[0] !== 'Discipline').map(([k, v]) => `<div><dt>${k}</dt><dd>${t(v)}</dd></div>`).join('')}${p.team ? `<div><dt>Credits</dt><dd>${t(p.team)}</dd></div>` : ''}</dl>
+      </div>
+      <figure class="cs-hero"><img src="${esc(p.hero)}" alt="${esc(p.title)}"></figure>
+      ${p.story.map((c, i) => `<section class="cs-ch">
+        <div class="wrap cs-intro"><div class="cs-head"><span class="cs-n">${String(i + 1).padStart(2, '0')}</span><h2>${t(c.title)}</h2></div>
+          <div class="cs-text">${c.text.map(x => `<p>${t(x)}</p>`).join('')}</div></div>
+        ${c.rows.length ? `<div class="wrap cs-rows">${c.rows.map(r => `<div class="cs-row n${r.length}">${r.map(cf).join('')}</div>`).join('')}</div>` : ''}
+      </section>`).join('')}
+      ${p.book ? `<section class="cs-book"><div class="wrap"><div><h2>The project book</h2><p>Every page of the original submission, including the full research, development work and references.</p></div><div><a class="btn" href="${esc(p.book.src)}" target="_blank" rel="noopener">${t(p.book.label)} ↓</a><p class="lab">${t(p.book.meta)}</p></div></div></section>` : ''}
+    </article>${nav}`;
+  } else
   $('main').innerHTML = `
     <div class="wrap pj">
       <aside class="pj-txt">
@@ -88,8 +139,7 @@ if (page === 'project') {
         <figure>${img(p.hero, '[Hero image: your single strongest view of this project]')}</figure>
         ${figs.map(fig).join('')}
       </div>
-    </div>
-    <section><div class="wrap next"><a href="project.html?p=${encodeURIComponent(pr.slug)}"><span class="lab">← Previous</span><b>${t(pr.title)}</b></a><a href="project.html?p=${encodeURIComponent(nx.slug)}" style="text-align:end"><span class="lab">Next →</span><b>${t(nx.title)}</b></a></div></section>`;
+    </div>${nav}`;
 }
 
 if (page === 'about') {
