@@ -41,7 +41,7 @@ window.SITE = {
   ],
   experience: [
     { years: "2026–2027", title: "Interior Design Consultant", place: "Soho House", note: "Advising on interiors for Soho House's members' spaces, developing concepts, material palettes and furniture selections in keeping with the brand. Working alongside the design team to take ideas from mood boards through to delivery." },
-    { years: "2024–2026", title: "Sales Assistant", place: "Dickies", note: "Achieved top monthly sales results on multiple occasions. Delivered customer service and maintained stock and store standards, building confidence in client-facing communication." },
+    { years: "2024–2026", title: "Sales Assistant", place: "Dickies / Eastpak", note: "Achieved top monthly sales results on multiple occasions. Delivered customer service and maintained stock and store standards, building confidence in client-facing communication." },
     { years: "2022–2023", title: "Architectural Assistant", place: "DS Squared Architects", note: "Worked on residential new-builds and extensions, contributing to more than ten approved developments. Took schemes from measured surveys and concept design through planning submissions, technical drawing packages and construction stage." },
     { years: "2021–2022", title: "Administrator / Negotiator", place: "Goldschmidt & Howland", note: "Prepared tenancy agreements and coordinated property viewings. Sourced and logged new clients and acted as a point of contact between clients and landlords." }
   ],
