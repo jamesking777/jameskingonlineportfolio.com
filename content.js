@@ -29,8 +29,8 @@ window.SITE = {
   /* ---------- ABOUT PAGE ---------- */
   portrait: "images/portrait.jpg?v4",              // e.g. "images/portrait.jpg"
   bio: [
-    "Though I appreciate all forms of architecture, I have a particular passion for modernism, especially the work of Le Corbusier, Frank Lloyd Wright and Mies van der Rohe. I'm a firm advocate of “form follows function”, and I believe architects have a vital responsibility to make sustainability a core consideration in every project.",
-    "Before studying for my MArch at the University of Greenwich, I worked at DS Squared Architects, contributing to more than ten approved residential developments and taking schemes from concept through to planning. My background in client-facing sales has made me a confident communicator with clients and consultants alike. I also enjoy testing my ideas through hands-on crafting. There's something special about seeing an idea come to life, and the craftsmanship behind it.",
+    "Though I appreciate all forms of architecture, I have a particular passion for modernism, especially the work of Le Corbusier, Frank Lloyd Wright and Mies van der Rohe. I'm drawn to the idea that form follows function, and I see sustainability as central to every project.",
+    "Before studying for my MArch at the University of Greenwich, I worked at DS Squared Architects, contributing to more than ten approved residential developments, from initial site surveys through to submitting planning applications. My background in client-facing sales has made me a confident communicator with clients and consultants alike. I also enjoy testing my ideas through hands-on crafting, and I love seeing an idea become something real.",
     "Beyond architecture, I'm fascinated by how things are designed and made, from cars and vintage watches to furniture and jewellery."
   ],
   approach: "",
