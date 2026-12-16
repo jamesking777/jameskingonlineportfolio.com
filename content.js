@@ -40,10 +40,10 @@ window.SITE = {
     { years: "2018–2021", title: "BA (Hons) Architecture (RIBA Part 1)", place: "Nottingham Trent University", note: "Awarded Best Sustainable Urban Landscaping Solution 2019 for a city planning scheme" }
   ],
   experience: [
-    { years: "2026–2027", title: "Interior Design Consultant", place: "Soho House", note: "" },
-    { years: "2024–2026", title: "Sales Assistant", place: "Dickies", note: "Achieved top monthly sales results multiple times, with customer service and stock management" },
-    { years: "2022–2023", title: "Architectural Assistant", place: "DS Squared Architects", note: "Residential new-builds and extensions, from measured surveys and concept design to planning submissions, technical drawing packages and construction stage. Contributed to over 10 approved developments." },
-    { years: "2021–2022", title: "Administrator / Negotiator", place: "Goldschmidt & Howland", note: "Prepared tenancy agreements, liaised with clients and landlords and coordinated property viewings" }
+    { years: "2026–2027", title: "Interior Design Consultant", place: "Soho House", note: "Advising on interiors for Soho House's members' spaces, developing concepts, material palettes and furniture selections in keeping with the brand. Working alongside the design team to take ideas from mood boards through to delivery." },
+    { years: "2024–2026", title: "Sales Assistant", place: "Dickies", note: "Achieved top monthly sales results on multiple occasions. Delivered customer service and maintained stock and store standards, building confidence in client-facing communication." },
+    { years: "2022–2023", title: "Architectural Assistant", place: "DS Squared Architects", note: "Worked on residential new-builds and extensions, contributing to more than ten approved developments. Took schemes from measured surveys and concept design through planning submissions, technical drawing packages and construction stage." },
+    { years: "2021–2022", title: "Administrator / Negotiator", place: "Goldschmidt & Howland", note: "Prepared tenancy agreements and coordinated property viewings. Sourced and logged new clients and acted as a point of contact between clients and landlords." }
   ],
   skills: ["Design development", "Measured surveys", "Planning applications", "Technical drawing packages", "Sketching", "Rendering", "Model making and fabrication", "Presentation", "Branding and graphic layout", "Web design", "Client relations", "Communication", "Organisation", "Sales and negotiation"],
   software: ["Revit", "AutoCAD", "SketchUp", "Rhino", "MicroStation", "V-Ray", "Twinmotion", "Adobe Photoshop", "Adobe Illustrator", "Adobe InDesign", "Premiere Pro", "Final Cut Pro", "Microsoft Office"],
