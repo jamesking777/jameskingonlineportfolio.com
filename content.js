@@ -142,17 +142,11 @@ window.SITE = {
           rows: [
             [{ src: "images/projects/chalk-water/river-map.jpg", cap: "The River Dour, from Temple Ewell to the harbour" }, { src: "images/projects/chalk-water/river-site.jpg", cap: "The river runs alongside the High Street site" }]
           ] },
-        { title: "Venice and Carlo Scarpa",
-          text: ["If the river was Dover's lost asset, Venice showed what a town built around water can be, and the Venetian architect Carlo Scarpa showed how water itself can become the material of architecture.",
-                 "Collages of Dover and Venice side by side helped me picture the High Street as a canal, and a study model let me explore Scarpa's stepped thresholds and channels."],
-          rows: [
-            [{ src: "images/projects/chalk-water/collage-dover.jpg", cap: "Collage: Dover" }, { src: "images/projects/chalk-water/collage-venice.jpg", cap: "Collage: Venice" }],
-            [{ src: "images/projects/chalk-water/scarpa-model.jpg", cap: "Study model after Carlo Scarpa" }]
-          ] },
         { title: "The proposal",
           text: ["The project is a water filtration facility on the High Street. Chalk rockfall from the eroding cliffs is ground into sediment and used in the filters, producing pure drinking water with a high mineral content.",
                  "The public can come in to watch and learn about the process, and the water is served in a water bar that nods to Dover's Roman past, from its bathhouses to the Pharos lighthouse on the cliffs. Around the building, the High Street road becomes a canal that brings the River Dour back into the open, turning the street into a miniature Venice where gondolas replace cars."],
           rows: [
+            [{ src: "images/projects/chalk-water/collage-dover.jpg", cap: "Collage: Dover" }, { src: "images/projects/chalk-water/collage-venice.jpg", cap: "Collage: Venice" }],
             [{ src: "images/projects/chalk-water/programme.jpg", cap: "Programme: collection, storage, filtration, packaging and the water bar" }, { src: "images/projects/chalk-water/massing.jpg", cap: "Massing on the new canal" }]
           ] },
         { title: "Design development",
