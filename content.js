@@ -40,6 +40,7 @@ window.SITE = {
     { years: "2018–2021", title: "BA (Hons) Architecture (RIBA Part 1)", place: "Nottingham Trent University", note: "Awarded Best Sustainable Urban Landscaping Solution 2019 for a city planning scheme" }
   ],
   experience: [
+    { years: "2026–2027", title: "Interior Design Consultant", place: "Soho House", note: "" },
     { years: "2024–2026", title: "Sales Assistant", place: "Dickies", note: "Achieved top monthly sales results multiple times, with customer service and stock management" },
     { years: "2022–2023", title: "Architectural Assistant", place: "DS Squared Architects", note: "Residential new-builds and extensions, from measured surveys and concept design to planning submissions, technical drawing packages and construction stage. Contributed to over 10 approved developments." },
     { years: "2021–2022", title: "Administrator / Negotiator", place: "Goldschmidt & Howland", note: "Prepared tenancy agreements, liaised with clients and landlords and coordinated property viewings" }
