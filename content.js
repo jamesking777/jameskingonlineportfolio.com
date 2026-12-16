@@ -51,9 +51,8 @@ window.SITE = {
   /* ---------- DISCIPLINES ----------
      Filters only show a discipline once it has at least one project. */
   disciplines: [
-    { id: "architecture", name: "Architecture",   image: "", blurb: "" },
-    { id: "making",       name: "Making",         image: "", blurb: "" },
-    { id: "furniture",    name: "Furniture",      image: "", blurb: "" },
+    { id: "university",   name: "University",     image: "", blurb: "" },
+    { id: "professional", name: "Professional",   image: "", blurb: "" },
     { id: "product",      name: "Product design", image: "", blurb: "" },
     { id: "jewellery",    name: "Jewellery",      image: "", blurb: "" }
   ],
@@ -65,7 +64,7 @@ window.SITE = {
   projects: [
     {
       slug: "ignition-automotive-centre",
-      discipline: "architecture",
+      discipline: "university",
       title: "Ignition Automotive Centre",
       type: "University project",
       year: "2023",
@@ -98,7 +97,7 @@ window.SITE = {
     },
     {
       slug: "chalk-water",
-      discipline: "architecture",
+      discipline: "university",
       title: "Chalk Water",
       type: "University project",
       year: "2023",
@@ -128,7 +127,7 @@ window.SITE = {
     },
     {
       slug: "main-road-house",
-      discipline: "architecture",
+      discipline: "professional",
       title: "Main Road House",
       type: "Professional work",
       year: "2023",
@@ -148,7 +147,7 @@ window.SITE = {
     },
     {
       slug: "formwork",
-      discipline: "making",
+      discipline: "product",
       title: "Form Work",
       type: "University project",
       year: "2023",
@@ -175,7 +174,7 @@ window.SITE = {
     },
     {
       slug: "cavendish-road",
-      discipline: "architecture",
+      discipline: "professional",
       title: "Cavendish Road",
       type: "Professional work",
       year: "2023",
@@ -195,7 +194,7 @@ window.SITE = {
     },
     {
       slug: "oc-groundsman",
-      discipline: "architecture",
+      discipline: "professional",
       title: "OC Groundsman",
       type: "Professional work",
       year: "2023",
