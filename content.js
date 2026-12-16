@@ -146,33 +146,6 @@ window.SITE = {
       gallery:  []
     },
     {
-      slug: "formwork",
-      discipline: "product",
-      title: "Form Work",
-      type: "University project",
-      year: "2023",
-      location: "",
-      scale: "",
-      role: "",
-      tools: "Plaster, fabric, timber",
-      summary: "A tool I invented for fabric forming plaster: a frame that holds a fabric cocoon while the plaster sets, with interchangeable attachments that generate a different sculptural outcome each time.",
-      challenge: "To design a tool for fabric forming, where the shape of a cast comes from how the fabric is held and pressed rather than from a rigid mould, and to make that tool generate many outcomes, not just one.",
-      thinking: "After initial experiments, the design developed to bring voids into the sculpture and to let the plaster set within the formwork. Compressing wooden panels against the fabric captures, guides and holds the plaster mix where it is wanted.",
-      resolution: "The final contraption accepts different imprint attachments, so one frame can produce a variety of sculptural outcomes.",
-      team: "",
-      hero: "images/projects/formwork-34.jpg",
-      process:  [
-        { src: "images/projects/formwork-32.jpg", caption: "Fabric forming experiments" },
-        { src: "images/projects/formwork-33.jpg", caption: "Fabric forming developed" }
-      ],
-      drawings: [],
-      gallery:  [
-        { src: "images/projects/formwork-35.jpg", caption: "Inside the frame" },
-        { src: "images/projects/formwork-36.jpg", caption: "Imprint attachment" },
-        { src: "images/projects/formwork-37.jpg", caption: "Cast detail" }
-      ]
-    },
-    {
       slug: "cavendish-road",
       discipline: "professional",
       title: "Cavendish Road",
@@ -211,6 +184,33 @@ window.SITE = {
       process:  [],
       drawings: [ { src: "images/projects/oc-groundsman-06.jpg", caption: "Elevations and proposed roof plan" } ],
       gallery:  []
+    },
+    {
+      slug: "formwork",
+      discipline: "product",
+      title: "Form Work",
+      type: "University project",
+      year: "2023",
+      location: "",
+      scale: "",
+      role: "",
+      tools: "Plaster, fabric, timber",
+      summary: "A tool I invented for fabric forming plaster: a frame that holds a fabric cocoon while the plaster sets, with interchangeable attachments that generate a different sculptural outcome each time.",
+      challenge: "To design a tool for fabric forming, where the shape of a cast comes from how the fabric is held and pressed rather than from a rigid mould, and to make that tool generate many outcomes, not just one.",
+      thinking: "After initial experiments, the design developed to bring voids into the sculpture and to let the plaster set within the formwork. Compressing wooden panels against the fabric captures, guides and holds the plaster mix where it is wanted.",
+      resolution: "The final contraption accepts different imprint attachments, so one frame can produce a variety of sculptural outcomes.",
+      team: "",
+      hero: "images/projects/formwork-34.jpg",
+      process:  [
+        { src: "images/projects/formwork-32.jpg", caption: "Fabric forming experiments" },
+        { src: "images/projects/formwork-33.jpg", caption: "Fabric forming developed" }
+      ],
+      drawings: [],
+      gallery:  [
+        { src: "images/projects/formwork-35.jpg", caption: "Inside the frame" },
+        { src: "images/projects/formwork-36.jpg", caption: "Imprint attachment" },
+        { src: "images/projects/formwork-37.jpg", caption: "Cast detail" }
+      ]
     }
   ]
 };
